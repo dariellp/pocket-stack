@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "pocket.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "Keys",
+    "Hotbar",
+    "Client",
+    "InventoryInput",
+    "PlayerDrop",
+    "Clicks",
+    "CreativeSlot",
+    "CreativeInput",
+    "Contents"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.7"
+}
+

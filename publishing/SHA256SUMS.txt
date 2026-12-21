@@ -1,0 +1,11 @@
+88c41aa0d1a5c31900959a27d2ee2c1993b6a7491472dbf40aea538d3d19547c  pocket-stack-1.2.0-fabric-1.20.1.jar
+78692d24e0e96331d32f503565eb1e2d2c3f55f7d4d5254f07fc3d56ba8e04d2  pocket-stack-1.2.0-fabric-1.21.1.jar
+5b964f04efbcac1a8fe7608a5b5f8578f84c8ce9120b09df1c514e2c76fc6c4e  pocket-stack-1.2.0-fabric-1.21.11.jar
+ecfaf7a250d76c81ff18e5678d9d38252acc13e13808b15faaed8913f5e02b2b  pocket-stack-1.2.0-fabric-26.3.jar
+97146f157e0ad678f29f401e2eafa9b831af8ab724ddafffd540f7dbb0cea3a0  pocket-stack-1.2.0-forge-1.20.1.jar
+b3266336505076390a4958f3ce712803ecb5c0df89507b9f45633dcb59faf501  pocket-stack-1.2.0-forge-1.21.1.jar
+8396f71209eaa40e4bb9912f7f3081a93742b20aa33e400d3f5c6ad291d539a5  pocket-stack-1.2.0-forge-1.21.11.jar
+821b5a909a2115d14e84cebcc483bc58529f97daad4c770391aabc5d8e208e9a  pocket-stack-1.2.0-forge-26.3.jar
+be6588eb1593c2498b2df5d59badecaba3f3f4613f31a964af9a9cf7b6e15124  pocket-stack-1.2.0-neoforge-1.21.1.jar
+f8099ca31b42e873dd51e6f67505349f20f9eb800b7910bb1e5a815d30f595b3  pocket-stack-1.2.0-neoforge-1.21.11.jar
+0e839d78ebfd78b1dca366e2ee84ba47373dedaa6793518a32a1c944ef5cd88a  pocket-stack-1.2.0-neoforge-26.3.jar

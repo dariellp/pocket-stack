@@ -1,0 +1,15 @@
+package pocket.mixin;
+
+import net.minecraft.client.player.LocalPlayer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import pocket.Pocket;
+
+@Mixin(value = LocalPlayer.class, remap = false)
+abstract class PlayerDrop {
+    @Inject(method = "drop", at = @At("HEAD"), cancellable = true)
+    private void pocketstack$drop(boolean full, CallbackInfoReturnable<Boolean> cir) {
+        if (Pocket.protectedSlot(((LocalPlayer)(Object)this).getInventory().selected)) cir.setReturnValue(false);
+    }
+}

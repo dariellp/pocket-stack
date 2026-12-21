@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[3,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="pocketstack"
+version="1.2.0"
+displayName="Pocket Stack"
+description="Quick-stack matching items and mark favorite inventory stacks."
+
+[[mixins]]
+config="pocketstack.mixins.json"
+
+[[dependencies.pocketstack]]
+modId="neoforge"
+type="required"
+versionRange="[21.11,21.12)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.pocketstack]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.11]"
+ordering="NONE"
+side="CLIENT"
+
+

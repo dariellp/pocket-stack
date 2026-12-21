@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "pocketstack",
+  "version": "1.2.0",
+  "name": "Pocket Stack",
+  "description": "Quick-stack matching items and mark favorite inventory stacks.",
+  "environment": "client",
+  "mixins": [
+    "pocketstack.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
+
+

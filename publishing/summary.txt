@@ -1,0 +1,1 @@
+Press K to stack matching items into nearby chests and barrels. Alt-click to protect favorites in Survival and Creative, with optional hotbar stacking.

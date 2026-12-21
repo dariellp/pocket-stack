@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"pocketfixture","version":"1.0.0","environment":"client","mixins":["fixture.mixins.json"],"depends":{"pocketstack":"*"}}
