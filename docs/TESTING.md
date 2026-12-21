@@ -22,14 +22,24 @@ Never put test drivers into a real play profile. They change inventory and world
 | 26.3 | Fabric 0.20.1 | 35/35 | 29/29 | 17/17 |
 | 26.3 | Forge 66.1.13 | 35/35 | 29/29 | 17/17 |
 | 26.3 | NeoForge 26.3.0.119 | 35/35 | 29/29 | 17/17 |
-| 1.21.11 | Fabric 0.19.5 | 35/35 | 29/29 | Untested |
-| 1.21.11 | Forge 61.2.6 | 35/35 | 29/29 | Untested |
-| 1.21.11 | NeoForge 21.11.48 | 35/35 | 29/29 | Untested |
+| 1.21.11 | Fabric 0.19.5 | 35/35 | 29/29 | 17/17 |
+| 1.21.11 | Forge 61.2.6 | 35/35 | 29/29 | 17/17 |
+| 1.21.11 | NeoForge 21.11.48 | 35/35 | 29/29 | 17/17 |
 | 1.21.1 | Fabric 0.19.5, Forge 52.1.0, NeoForge 21.1.251 | 35/35 each | 29/29 each | 17/17 each |
-| 1.20.1 | Fabric 0.19.5, Forge 47.4.32 | 35/35 each | 29/29 each | Untested |
-| 1.20.1 | NeoForge 47.1.106 | 35/35 | 29/29 | Untested |
+| 1.20.1 | Fabric 0.19.5, Forge 47.4.32 | 35/35 each | 29/29 each | 17/17 each |
+| 1.20.1 | NeoForge 47.1.106 | 35/35 | 29/29 | 17/17 |
 
 One NeoForge 1.21.11 client shut down during world loading and triggered its shutdown watchdog. A new Survival run passed and saved normally. Counts use the final successful run per combination. Tests simulate Minecraft inputs and check both the client and the integrated server. They do not cover OS-level key interception, modded containers, all modpacks, public servers or concurrent players. See [development notes](DEVELOPMENT.md) for issues uncovered during testing.
+
+## Multiplayer follow-up for 1.21.11 and 1.20.1
+
+All six combinations completed the 17 client checks and the same three server checkpoints shown below for 26.3, with the standard compression threshold of 256. Each used a fresh local vanilla dedicated server and one non-operator client on Java 21. Fabric loaded the distributed JAR alongside the test driver. For Forge and NeoForge the fixture contained the mod and test hooks together. Every production class matched the distributed JAR byte for byte. The [six-run record](multiplayer-results.txt) contains the individual checks.
+
+Two earlier attempts on 1.20.1 timed out during login before any gameplay assertions ran, one each on Forge and NeoForge. The server recorded the player joining and disconnecting after 30 seconds. Forge also passed with network compression disabled. NeoForge timed out with it disabled and passed at the standard setting. The cause remains unresolved. No production code changed.
+
+The tests used loopback only, a one-player allowlist, no operators, disabled command blocks and no remote administration. The harness verified a single local listener and checked each port after shutdown. All nine temporary server directories and both server downloads were removed. No firewall, router or personal save changes were needed. These runs do not establish reliability on public servers, over high latency or with simultaneous players.
+
+See [the older-version fixture](../versions/multiplayer/) for setup and verification.
 
 ## Repeating the 26.3 multiplayer test
 

@@ -1,0 +1,167 @@
+1.20.1 fabric
+connected remotely in Survival without operator access
+Alt+left protects five stone without pickup
+marked hotbar
+Q and Ctrl+Q kept seven in hand
+hotbar unmarked independently
+inventory button finished and closed the menu
+13 stone and four gravel transferred
+kept hand, favorite and dirt beyond reach at radius 24
+K with hotbar enabled deposited only the unmarked hand
+out-of-reach item remains after second scan
+creative tab opens and existing favorite persists
+Alt+left in remote Creative marked the held stack
+remote Creative favorite moved to second hotbar slot
+outside click restored moved favorite on server client
+Creative button deposited three, retained both favorites and distant match
+Creative returned to gameplay with clear cursor
+Creative gameplay drop protection
+ALL
+PASS Starting Minecraft server on 127.0.0.1
+PASS single loopback listener on 127.0.0.1
+PASS single profile allowlist, no operators, remote console, status, JMX, query and command blocks off.
+PASS first on server. Chest 73 stone, hand 7, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS second on server. Chest 80 stone, hand 0, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS third on server. Chest 83 stone, hand 4, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS ALL
+PASS server stopped, port closed
+
+1.20.1 forge
+connected remotely in Survival without operator access
+Alt+left protects five stone without pickup
+marked hotbar
+Q and Ctrl+Q kept seven in hand
+hotbar unmarked independently
+inventory button finished and closed the menu
+13 stone and four gravel transferred
+kept hand, favorite and dirt beyond reach at radius 24
+K with hotbar enabled deposited only the unmarked hand
+out-of-reach item remains after second scan
+creative tab opens and existing favorite persists
+Alt+left in remote Creative marked the held stack
+remote Creative favorite moved to second hotbar slot
+outside click restored moved favorite on server client
+Creative button deposited three, retained both favorites and distant match
+Creative returned to gameplay with clear cursor
+Creative gameplay drop protection
+ALL
+PASS Starting Minecraft server on 127.0.0.1
+PASS single loopback listener on 127.0.0.1
+PASS single profile allowlist, no operators, remote console, status, JMX, query and command blocks off.
+PASS first on server. Chest 73 stone, hand 7, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS second on server. Chest 80 stone, hand 0, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS third on server. Chest 83 stone, hand 4, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS ALL
+PASS server stopped, port closed
+
+1.20.1 neoforge
+connected remotely in Survival without operator access
+Alt+left protects five stone without pickup
+marked hotbar
+Q and Ctrl+Q kept seven in hand
+hotbar unmarked independently
+inventory button finished and closed the menu
+13 stone and four gravel transferred
+kept hand, favorite and dirt beyond reach at radius 24
+K with hotbar enabled deposited only the unmarked hand
+out-of-reach item remains after second scan
+creative tab opens and existing favorite persists
+Alt+left in remote Creative marked the held stack
+remote Creative favorite moved to second hotbar slot
+outside click restored moved favorite on server client
+Creative button deposited three, retained both favorites and distant match
+Creative returned to gameplay with clear cursor
+Creative gameplay drop protection
+ALL
+PASS Starting Minecraft server on 127.0.0.1
+PASS single loopback listener on 127.0.0.1
+PASS single profile allowlist, no operators, remote console, status, JMX, query and command blocks off.
+PASS first on server. Chest 73 stone, hand 7, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS second on server. Chest 80 stone, hand 0, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS third on server. Chest 83 stone, hand 4, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS ALL
+PASS server stopped, port closed
+
+1.21.11 fabric
+connected remotely in Survival without operator access
+Alt+left protects five stone without pickup
+marked hotbar
+Q and Ctrl+Q kept seven in hand
+hotbar unmarked independently
+inventory button finished and closed the menu
+13 stone and four gravel transferred
+kept hand, favorite and dirt beyond reach at radius 24
+K with hotbar enabled deposited only the unmarked hand
+out-of-reach item remains after second scan
+creative tab opens and existing favorite persists
+Alt+left in remote Creative marked the held stack
+remote Creative favorite moved to second hotbar slot
+outside click restored moved favorite on server client
+Creative button deposited three, retained both favorites and distant match
+Creative returned to gameplay with clear cursor
+Creative gameplay drop protection
+ALL
+PASS Starting Minecraft server on 127.0.0.1
+PASS single loopback listener on 127.0.0.1
+PASS single profile allowlist, no operators, remote console, status, JMX, query and command blocks off.
+PASS first on server. Chest 73 stone, hand 7, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS second on server. Chest 80 stone, hand 0, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS third on server. Chest 83 stone, hand 4, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS ALL
+PASS server stopped, port closed
+
+1.21.11 forge
+connected remotely in Survival without operator access
+Alt+left protects five stone without pickup
+marked hotbar
+Q and Ctrl+Q kept seven in hand
+hotbar unmarked independently
+inventory button finished and closed the menu
+13 stone and four gravel transferred
+kept hand, favorite and dirt beyond reach at radius 24
+K with hotbar enabled deposited only the unmarked hand
+out-of-reach item remains after second scan
+creative tab opens and existing favorite persists
+Alt+left in remote Creative marked the held stack
+remote Creative favorite moved to second hotbar slot
+outside click restored moved favorite on server client
+Creative button deposited three, retained both favorites and distant match
+Creative returned to gameplay with clear cursor
+Creative gameplay drop protection
+ALL
+PASS Starting Minecraft server on 127.0.0.1
+PASS single loopback listener on 127.0.0.1
+PASS single profile allowlist, no operators, remote console, status, JMX, query and command blocks off.
+PASS first on server. Chest 73 stone, hand 7, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS second on server. Chest 80 stone, hand 0, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS third on server. Chest 83 stone, hand 4, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS ALL
+PASS server stopped, port closed
+
+1.21.11 neoforge
+connected remotely in Survival without operator access
+Alt+left protects five stone without pickup
+marked hotbar
+Q and Ctrl+Q kept seven in hand
+hotbar unmarked independently
+inventory button finished and closed the menu
+13 stone and four gravel transferred
+kept hand, favorite and dirt beyond reach at radius 24
+K with hotbar enabled deposited only the unmarked hand
+out-of-reach item remains after second scan
+creative tab opens and existing favorite persists
+Alt+left in remote Creative marked the held stack
+remote Creative favorite moved to second hotbar slot
+outside click restored moved favorite on server client
+Creative button deposited three, retained both favorites and distant match
+Creative returned to gameplay with clear cursor
+Creative gameplay drop protection
+ALL
+PASS Starting Minecraft server on 127.0.0.1
+PASS single loopback listener on 127.0.0.1
+PASS single profile allowlist, no operators, remote console, status, JMX, query and command blocks off.
+PASS first on server. Chest 73 stone, hand 7, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS second on server. Chest 80 stone, hand 0, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS third on server. Chest 83 stone, hand 4, favorite 5, barrel 64 gravel, distant chest 8 dirt, player 6 dirt, empty chest unchanged and zero dropped items.
+PASS ALL
+PASS server stopped, port closed
