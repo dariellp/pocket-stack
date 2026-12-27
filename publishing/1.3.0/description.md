@@ -1,40 +1,42 @@
-# Pocket Stack
+## Keep 32 cobblestone. Put the other 96 away.
 
-Come back from mining, press **K**, and put your stone, coal and iron away in the chests where they belong. Keep your tools, food and building supplies with you by marking them as favorites.
+Back from the mines? Press **K** near your storage to send matching items to nearby **chests, double chests and barrels** without opening your inventory. Pocket Stack follows the system you already use. Leave a sample of each item where it belongs. Empty chests stay empty, and anything without a match stays with you.
 
-Pocket Stack is a client-side mod for Minecraft Java Edition. It works in Survival and Creative.
+**Before** · Need a few blocks for your next trip? **Alt + left-click** one stack to mark it in gold. Here, just one of the three cobblestone stacks is a favorite.
 
-## Quick start
+![Survival inventory with three stacks of cobblestone, one marked in gold, and the Stack button](https://raw.githubusercontent.com/dariellp/pocket-stack/main/docs/1.3.0/before.png)
 
-1. Put a sample of each item in a chest or barrel.
-2. Press **K** while playing, or click **Stack** in your inventory. In Creative, use the player inventory tab.
-3. **Alt + left-click** an item to mark it with a gold border. Repeat to unmark it.
-4. Press **F8** to adjust stacking, favorites, notifications and the inventory button. Fabric players can also open settings from Mod Menu.
+**After one quick stack** · In this storage room, 477 items went into three barrels. The 32 favorite blocks and six diamonds stayed put, ready for the next trip.
 
-## Keep what you need
+![The same inventory after storing 477 items, with favorites and hotbar intact](https://raw.githubusercontent.com/dariellp/pocket-stack/main/docs/1.3.0/stored.png)
 
-Favorites stay out of quick stack, including items in your offhand. With drop protection enabled, Pocket Stack guards against Q, Ctrl+Q, throwing items outside the inventory and Creative trash.
+## Take what you need
 
-Move a favorite normally or Shift-click it between your backpack and hotbar. It needs an empty destination slot. Split a favorite and only the original portion keeps its mark. Double-click an ordinary stack to gather matching items while leaving favorites alone.
+- **Split a favorite** to share a few items. In 1.3.0 the original stack keeps its gold border and the pieces you take out are free to give away. In 1.2.0 both halves stayed marked.
+- **Double-click an ordinary stack** to gather matching items without touching your favorites.
+- **Move favorites** between your inventory, hotbar and offhand. Shift-click between your inventory and hotbar when there's an empty slot. Alt + left-click again to remove the mark.
+- **Guard against accidental drops.** Drop protection blocks Q, Ctrl+Q, tossing favorites outside the inventory and Creative trash. You can still use or craft with the items, and death drops still apply.
 
-Hotbar stacking starts off. Turn it on if you want unmarked hotbar items included. Favorites cannot prevent item use, death drops, crafting, commands or inventory changes made by other mods.
+## Keep a chest off limits
 
-## Choose which chests to use
+Saving supplies for a build? Aim at the chest or barrel, open **F8 → Stacking** and choose **Exclude storage**. A small red minus beside your crosshair shows which container Pocket Stack will skip. Choose **Include storage** to use it again. Both halves of a double chest share the setting.
 
-Aim at a chest or barrel, open **F8 → Stacking**, and select **Exclude storage**. Repeat with **Include storage** to use it again. Both halves of a double chest share the setting. Exclusions are saved by location for that world or server, player and dimension. Replacing a chest in the same spot can keep the exclusion.
+![A red outline and a small minus beside the crosshair identify an excluded barrel](https://raw.githubusercontent.com/dariellp/pocket-stack/main/docs/1.3.0/excluded.png)
 
-A brief red outline means excluded. Green means included again. When you aim at excluded storage, a tiny chest with a red minus appears beside the crosshair. In **F8 → Feedback**, choose Detailed, Minimal or Off, adjust the amethyst chime, and control particles and the Aim icon. Minecraft's particle and sound settings still apply.
+Exclusions are saved by location for each player, world or server, and dimension. A replacement chest in the same spot can inherit the exclusion.
 
-## Single-player and multiplayer
+## Play your way
 
-- **Single-player** starts at 12 blocks. Choose a range from 2 to 24 blocks.
-- **Multiplayer** uses ordinary container interactions within Minecraft's reach. Your inventory may close and visible storage can open briefly, one container at a time. “Sent” is the client's estimate. Sneak to stop further moves. Items already sent can still transfer.
+- **K** quick-stacks while you play. Prefer a button? Click **Stack** in your inventory. In Creative, use the player inventory tab.
+- **F8** opens settings. Include your hotbar (off by default), move the button or adjust messages, particles, the aim icon and the amethyst chime. Fabric players can also use Mod Menu.
+- **Single-player** checks loaded storage up to 12 blocks away by default. Choose a range from 2 to 24 blocks.
+- **Multiplayer** needs only the client mod. Your inventory may close as Pocket Stack opens visible containers one at a time within normal reach. The server decides what you can access. The range slider only affects single-player. Follow your server's rules.
 
-The server controls access. Check its rules before using inventory automation. Custom menus, protected storage and other inventory mods can affect stacking.
+On servers, **Sent** is an estimate. Sneak to stop further moves. Items already sent can still transfer. Protected storage, custom menus and other inventory mods can affect stacking.
 
 ## Installation
 
-Install one file matching your Minecraft version and loader on the client. Remove or disable the old Pocket Stack file before updating. No server installation is required. Mod Menu is optional. On Minecraft 1.20.1 the Forge file also supports NeoForge 47.1.106. For newer versions use the file for your specific loader.
+Install one Pocket Stack file on your Minecraft Java client. Match both the loader (**Fabric, Forge or NeoForge**) and the exact game version (**26.3, 1.21.11, 1.21.1 or 1.20.1**). For NeoForge 47.1.106 on 1.20.1, use the Forge file. Disable older copies before updating.
 
 [Source code](https://github.com/dariellp/pocket-stack) · [Report a problem](https://github.com/dariellp/pocket-stack/issues)
 

@@ -2,30 +2,47 @@
 
 # Pocket Stack
 
-Return from a mining trip, press **K**, and put away the items that already have a home. Mark the blocks, tools or supplies you want to keep with **Alt + left-click**. Pocket Stack is a client-side Minecraft Java mod for Survival and Creative.
+Quick-stack matching loot into nearby storage with one key. Protect the stacks you want to keep. A client-side mod for Minecraft Java Edition in Survival and Creative.
 
 **1.3.0 · Favorites and Storage** — [CurseForge](https://www.curseforge.com/minecraft/mc-mods/pocket-stack) · [Modrinth](https://modrinth.com/mod/pocket-stack) · [What's new](publishing/1.3.0/changelog.md)
 
-## Quick start
+## Keep 32 cobblestone. Put the other 96 away.
 
-1. Put a sample of each item in a chest or barrel.
-2. Press **K** while playing, or click **Stack** in your inventory. In Creative, use the player inventory tab.
-3. **Alt + left-click** an item to mark it with a gold border. Repeat to unmark it.
-4. Press **F8** to adjust stacking, favorites, notifications and the inventory button. Fabric players can also open settings from Mod Menu.
+Back from the mines? Press **K** near your storage to send matching items to nearby **chests, double chests and barrels** without opening your inventory. Pocket Stack follows the system you already use. Leave a sample of each item where it belongs. Empty chests stay empty, and anything without a match stays with you.
 
-## Keep what you need
+**Before** · Need a few blocks for your next trip? **Alt + left-click** one stack to mark it in gold. Here, just one of the three cobblestone stacks is a favorite.
 
-Favorites stay out of quick stack, including items in your offhand. With drop protection enabled, Pocket Stack guards against Q, Ctrl+Q, throwing items outside the inventory and Creative trash.
+![Survival inventory with three stacks of cobblestone, one marked in gold, and the Stack button](docs/1.3.0/before.png)
 
-Move a favorite normally or Shift-click it between your backpack and hotbar. It needs an empty destination slot. Split a favorite and only the original portion keeps its mark. Double-click an ordinary stack to gather matching items while leaving favorites alone.
+**After one quick stack** · In this storage room, 477 items went into three barrels. The 32 favorite blocks and six diamonds stayed put, ready for the next trip.
 
-Hotbar stacking starts off. Turn it on if you want unmarked hotbar items included. Favorites cannot prevent item use, death drops, crafting, commands or inventory changes made by other mods.
+![The same inventory after storing 477 items, with favorites and hotbar intact](docs/1.3.0/stored.png)
 
-## Choose which chests to use
+## Take what you need
 
-Aim at a chest or barrel, open **F8 → Stacking**, and select **Exclude storage**. Repeat with **Include storage** to use it again. Both halves of a double chest share the setting. Exclusions are saved by location for that world or server, player and dimension. Replacing a chest in the same spot can keep the exclusion.
+- **Split a favorite** to share a few items. In 1.3.0 the original stack keeps its gold border and the pieces you take out are free to give away. In 1.2.0 both halves stayed marked.
+- **Double-click an ordinary stack** to gather matching items without touching your favorites.
+- **Move favorites** between your inventory, hotbar and offhand. Shift-click between your inventory and hotbar when there's an empty slot. Alt + left-click again to remove the mark.
+- **Guard against accidental drops.** Drop protection blocks Q, Ctrl+Q, tossing favorites outside the inventory and Creative trash. You can still use or craft with the items, and death drops still apply.
 
-A brief red outline means excluded. Green means included again. When you aim at excluded storage, a tiny chest with a red minus appears beside the crosshair. In **F8 → Feedback**, choose Detailed, Minimal or Off, adjust the amethyst chime, and control particles and the Aim icon. Minecraft's particle and sound settings still apply.
+## Keep a chest off limits
+
+Saving supplies for a build? Aim at the chest or barrel, open **F8 → Stacking** and choose **Exclude storage**. A small red minus beside your crosshair shows which container Pocket Stack will skip. Choose **Include storage** to use it again. Both halves of a double chest share the setting.
+
+![A red outline and a small minus beside the crosshair identify an excluded barrel](docs/1.3.0/excluded.png)
+
+Exclusions are saved by location for each player, world or server, and dimension. A replacement chest in the same spot can inherit the exclusion.
+
+## Play your way
+
+- **K** quick-stacks while you play. Prefer a button? Click **Stack** in your inventory. In Creative, use the player inventory tab.
+- **F8** opens settings. Include your hotbar (off by default), move the button or adjust messages, particles, the aim icon and the amethyst chime. Fabric players can also use Mod Menu.
+- **Single-player** checks loaded storage up to 12 blocks away by default. Choose a range from 2 to 24 blocks.
+- **Multiplayer** needs only the client mod. Your inventory may close as Pocket Stack opens visible containers one at a time within normal reach. The server decides what you can access. The range slider only affects single-player. Follow your server's rules.
+
+On servers, **Sent** is an estimate. Sneak to stop further moves. Items already sent can still transfer. Protected storage, custom menus and other inventory mods can affect stacking.
+
+[See which barrels received items](docs/1.3.0/storage.png) · [View stacking settings](docs/1.3.0/stacking.png)
 
 ## Compatibility
 
@@ -37,10 +54,6 @@ A brief red outline means excluded. Green means included again. When you aim at 
 | 1.20.1 | 0.19.5 | 47.4.32 | 47.1.106 (Forge file) |
 
 These are test configurations. Check the [test log](docs/TESTING.md) before installing. Match the complete version string. 1.21.1 and 1.21.11 use different JARs.
-
-**Single-player** — The integrated server checks loaded storage within 2–24 blocks, default 12. It fills matching partial stacks before using free space. The inventory can stay open.
-
-**Multiplayer** — Only the client needs the mod. It closes the inventory to interact with visible chests and barrels within normal reach. The server controls access and may restrict automation. Follow its rules. The range slider cannot extend server reach.
 
 **Updating from 1.2.0** — Keep only the matching client JAR active. Recognized settings are imported if the new config is absent. Check your favorites after updating. No server installation is required.
 

@@ -1,1 +1,1 @@
-Press K to put matching items into nearby chests and barrels. Protect favorites, exclude storage and customize feedback in Survival and Creative.
+Quick-stack matching loot into nearby chests and barrels with one key. Favorite individual stacks to keep them on hand and safe from accidental drops.
