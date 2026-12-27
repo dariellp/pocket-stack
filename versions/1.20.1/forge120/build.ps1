@@ -43,13 +43,13 @@ function Write-PocketJar([string]$Name,[string]$Fixture) {
         $extra=@('-C',$Fixture,'.','-C',"$root/test/resources",'.')
     }
     @('Manifest-Version: 1.0',"MixinConfigs: $configs",'') | Set-Content "$run/manifest.mf" -Encoding ascii
-    & "$Jdk/bin/jar.exe" cfm "$run/$Name.jar" "$run/manifest.mf" -C $classes . -C "$root/resources" . @extra
+    & "$Jdk/bin/jar.exe" cfm "$run/$Name.jar" "$run/manifest.mf" -C $classes . -C "$root/resources" . -C "$PSScriptRoot/../../../publishing" pocket-stack.png @extra
     if ($LASTEXITCODE) {throw 'Packaging failed'}
     & "$Jdk/bin/java.exe" @remap "$run/$Name.jar" "$build/$Name.jar" $names "$root/client.txt" $NamedJar
     if ($LASTEXITCODE) {throw 'SRG remapping failed'}
 }
 Compile-Pocket @('src') $classes
-Write-PocketJar 'pocket-stack-1.2.0-forge-1.20.1'
+Write-PocketJar 'pocket-stack-1.3.0-forge-1.20.1'
 if ($Test) {
     $cp+=$classes
     Compile-Pocket @('test/pocket') "$run/survival"

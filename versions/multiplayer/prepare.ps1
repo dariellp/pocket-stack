@@ -13,7 +13,7 @@ if($Loader -eq 'fabric' -or $short -eq '120'){
  . "$fab/dependencies.ps1"
  $gameJar="$cache/named.jar"
  $cp=(@($gameJar)+$loaderLibs+$gameLibs) -join ';'
- $name="pocket-stack-1.2.0-fabric-$Game"
+ $name="pocket-stack-1.3.0-fabric-$Game"
  $r=Get-ChildItem "$fab/build" -Directory | Where-Object {Test-Path "$($_.FullName)/$name/pocket/Pocket.class"}|Sort-Object LastWriteTime -Descending|Select-Object -First 1
  if(!$r){throw 'No named Fabric build found'}
  $cp+=";$($r.FullName)/$name"

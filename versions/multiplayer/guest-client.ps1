@@ -6,10 +6,10 @@ if($Port -lt 1024 -or $Player -notmatch '^PS[a-f0-9]{12}$'){throw 'Invalid local
 New-Item -ItemType Directory "$dir/mods","$dir/natives" | Out-Null
 @('tutorialStep:none','onboardAccessibility:false','pauseOnLostFocus:false','guiScale:2','renderDistance:4','simulationDistance:5','soundCategory_master:0.0','maxFps:45','skipMultiplayerWarning:true') | Set-Content "$dir/options.txt" -Encoding ascii
 $binary=if($Game -eq '1.20.1' -and $Loader -eq 'neoforge'){'forge'}else{$Loader}
-$release="$baseDir/outputs/$Game/pocket-stack-1.2.0-$binary-$Game.jar"
+$release="$baseDir/outputs/$Game/pocket-stack-1.3.0-$binary-$Game.jar"
 $guest="$baseDir/work/guest-$Game-$binary/guest.jar"
 $hash=(Get-FileHash $release).Hash.ToLower()
-if((Get-Content "$baseDir/publishing/SHA256SUMS.txt") -notcontains "$hash  $([IO.Path]::GetFileName($release))"){throw "Unknown release"}
+if((Get-Content "$baseDir/outputs/SHA256SUMS.txt") -notcontains "$hash  $([IO.Path]::GetFileName($release))"){throw "Unknown release"}
 Copy-Item $guest "$dir/mods/guest.jar"
 $jvm=@('-Xmx2G','-XX:ActiveProcessorCount=3','-Dpocketstack.disposable=true','-Dpocketstack.mode=guest')
 if($Loader -eq 'fabric'){

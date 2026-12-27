@@ -1,4 +1,4 @@
-param([string]$Loader,[string]$Dir,[string]$Player,[int]$Port)
+param([string]$Loader,[string]$Dir,[string]$Player,[int]$Port,[switch]$Shared,[switch]$Peer,[int]$DelayMs=300)
 $Mode="guest"
 $ErrorActionPreference='Stop'
 $w=$PSScriptRoot
@@ -11,12 +11,14 @@ New-Item -ItemType Directory "$dir/mods" | Out-Null
 $jvm=@('-Xmx3G','-Dpocketstack.disposable=true',"-Dpocketstack.mode=$Mode",'--enable-native-access=ALL-UNNAMED')
 $extra=@()
 if($Loader -eq 'fabric'){
- Copy-Item "$w/pocket-stack-1.2.0-$Loader-26.3.jar" "$dir/mods"
+ Copy-Item "$w/pocket-stack-1.3.0-$Loader-26.3.jar" "$dir/mods"
  Copy-Item "$w/test-only.jar" "$dir/mods"
  $main=$profile.mainClass
 }else{
  . "$w/other.ps1"
 }
+if($Shared){$jvm += @('-Dpocketstack.shared=true','-XX:ActiveProcessorCount=3',"-Dpocketstack.delay=$DelayMs")}
+if($Peer){$jvm += '-Dpocketstack.peer=true'}
 $launch=$jvm+@('-classpath',$cp,$main,'--version',$profileName,'--gameDir',$dir,'--assetsDir',"$Install/assets",'--assetIndex',$base.assetIndex.id,'--username',$Player,'--accessToken','0','--versionType',$Loader,'--width','1000','--height','620')+$extra
 $launch+=@("--quickPlayMultiplayer","127.0.0.1:$Port")
 $info=[Diagnostics.ProcessStartInfo]::new("$bin/java.exe")

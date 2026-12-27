@@ -3,13 +3,14 @@ $ErrorActionPreference='Stop'
 $w=$PSScriptRoot
 $bin="$Install/runtime/java-runtime-epsilon/windows-x64/java-runtime-epsilon/bin"
 $build="$w/build/$Loader-$([guid]::NewGuid().ToString('N').Substring(0,8))"
-$release="$w/pocket-stack-1.2.0-$Loader-26.3.jar"
+$release="$w/pocket-stack-1.3.0-$Loader-26.3.jar"
 New-Item -ItemType Directory -Force "$build/classes" | Out-Null
 $files=(Get-ChildItem "$w/src" -Recurse -Filter *.java).FullName
 Copy-Item "$w/resources/assets" "$build/classes" -Recurse
 $mixin=Get-Content "$w/resources/pocketstack.mixins.json" -Raw | ConvertFrom-Json
 if($Loader -eq 'fabric'){
  . "$w/classpath.ps1" -Install $Install
+ $files += "$w/../../modmenu/PocketMenu.java"
  Copy-Item "$w/resources/fabric.mod.json" "$build/classes"
 }else{
  $cp=(& "$w/loaders/parameters.ps1" -Loader $Loader -Install $Install).Classpath
@@ -21,7 +22,7 @@ if($Loader -eq 'forge'){$mixin.compatibilityLevel='JAVA_21'}
 $mixin | ConvertTo-Json -Depth 6 | Set-Content "$build/classes/pocketstack.mixins.json" -Encoding utf8NoBOM
 $level=if($Loader -eq 'forge'){21}else{25}
 if($Loader -eq 'forge'){Copy-Item "$w/forge/resources/pack.mcmeta" "$build/classes"}
-& "$bin/javac.exe" --release $level -proc:none -encoding UTF-8 -cp $cp -d "$build/classes" $files
+& "$bin/javac.exe" --release $level -implicit:none -sourcepath "$w/../../modmenu/api" -proc:none -encoding UTF-8 -cp $cp -d "$build/classes" $files
 if($LASTEXITCODE){throw 'Compile failed'}
 function Write-PocketArchive($path,$configs) {
  $jarArgs=@('cf',$path)
@@ -29,7 +30,7 @@ function Write-PocketArchive($path,$configs) {
     @('Manifest-Version: 1.0',"MixinConfigs: $configs",'') | Set-Content "$build/manifest.mf" -Encoding ascii
     $jarArgs=@('cfm',$path,"$build/manifest.mf")
  }
- & "$bin/jar.exe" @jarArgs -C "$build/classes" .
+ & "$bin/jar.exe" @jarArgs -C "$build/classes" . -C "$PSScriptRoot/../../../publishing" pocket-stack.png
  if($LASTEXITCODE){throw 'Packaging failed'}
 }
 Write-PocketArchive $release 'pocketstack.mixins.json'

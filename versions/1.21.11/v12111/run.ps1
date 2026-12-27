@@ -18,7 +18,7 @@ if($Loader -eq 'fabric'){
   New-Item -ItemType Directory -Path $mapped -Force | Out-Null
   Copy-Item "$cache/client-intermediary.jar" $mapped
  }
- Copy-Item "$w/build/pocket-stack-1.2.0-$Loader-1.21.11.jar" "$dir/mods"
+ Copy-Item "$w/build/pocket-stack-1.3.0-$Loader-1.21.11.jar" "$dir/mods"
  Copy-Item "$w/build/test-only.jar" "$dir/mods"
  $main="net.fabricmc.loader.impl.launch.knot.KnotClient"
 }else{

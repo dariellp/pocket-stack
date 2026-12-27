@@ -8,17 +8,15 @@ import pocket.Pocket;
 
 @Mixin(value = Minecraft.class, remap = false)
 abstract class Client {
-    @Inject(method = "m_91279_", at = @At("HEAD"))
+    @Inject(method = "m_91279_", at = @At(value = "NEW", target = "net/minecraft/network/protocol/game/ServerboundPlayerActionPacket"))
     private void pocketstack$hands(CallbackInfo ci) {
         var mc = (Minecraft)(Object)this;
-        if (mc.player != null && Pocket.favorite(mc.player.getInventory().selected)) {
-            while (mc.options.keySwapOffhand.consumeClick()) Pocket.message("Unmark the favorite before swapping hands");
-        }
+        if (mc.player != null) Pocket.watchHands(mc.player.getInventory().selected);
     }
 
     @Inject(method = "m_91398_", at = @At("TAIL"))
     private void pocketstack$tick(CallbackInfo ci) { Pocket.tick((Minecraft)(Object)this); }
 
     @Inject(method = "m_91393_", at = @At("HEAD"))
-    private void pocketstack$save(CallbackInfo ci) { Pocket.flush(); }
+    private void pocketstack$save(CallbackInfo ci) { Pocket.shutdown(); }
 }

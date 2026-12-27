@@ -1,9 +1,13 @@
 param([ValidateSet('survival','creative')][string]$Mode='survival',
       [string]$Jdk='C:/Program Files/Java/jdk-21',
-      [string]$Assets="$PSScriptRoot/../v120/cache/assets",[int]$TimeoutSec=220)
+      [string]$Assets="$PSScriptRoot/../v120/cache/assets",[int]$TimeoutSec=220,
+      [string]$Runtime=$PSScriptRoot)
 $ErrorActionPreference='Stop'
-$root=$PSScriptRoot
-. "$root/classpath.ps1"
+if(!$PSBoundParameters.ContainsKey('Runtime') -and !(Test-Path "$Runtime/version.json")){
+    $Runtime="$PSScriptRoot/../../../work/neo120"
+}
+$root=(Resolve-Path -LiteralPath $Runtime).Path
+. "$PSScriptRoot/classpath.ps1" -Runtime $root
 if (!(Test-Path -LiteralPath "$Assets/indexes/5.json")) { throw 'Use -Assets to supply an asset directory for Minecraft 1.20.1' }
 $Assets=(Resolve-Path -LiteralPath $Assets).Path
 $sandbox="$root/runs/$Mode-$([Guid]::NewGuid().ToString('N').Substring(0,7))"

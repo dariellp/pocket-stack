@@ -25,6 +25,11 @@ public final class Pocket {
     private static Object menu;
     private static Object owner;
     private static int grace;
+    public static final int OFFHAND = 40;
+    private static Hands swap;
+    private static int swapTicks;
+
+    private record Hands(int slot, ItemStack main, ItemStack off, boolean mainMarked, boolean offMarked) {}
 
     static Prefs prefs() {
         if (prefs == null) prefs = Prefs.read();
@@ -41,6 +46,10 @@ public final class Pocket {
             carrying = false;
             pending = false;
             Remote.reset();
+            Feedback.clear();
+            expires = 0;
+            Exclusions.bind(null);
+            swap = null;
             marked = new HashMap<>();
             if (connection != null && mc.player != null) {
                 var server = mc.getSingleplayerServer();
@@ -50,6 +59,7 @@ public final class Pocket {
                 if (world != null) {
                     String key = java.util.UUID.nameUUIDFromBytes((world + "|" + mc.player.getUUID())
                             .getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+                    Exclusions.bind(key);
                     marked = prefs().marks.computeIfAbsent(key, ignored -> new HashMap<>());
                 }
             }
@@ -60,15 +70,18 @@ public final class Pocket {
             carrying = false;
         }
         if (mc.player.containerMenu.getCarried().isEmpty()) carrying = false;
+        checkHands();
         if (grace > 0) grace--;
         else if (!marked.isEmpty() && marked.entrySet().removeIf(entry -> {
             int index = entry.getKey();
-            if (index < 0 || index > 40) return true;
+            if (!playerSlot(index)) return true;
+            if (swap != null && (index == swap.slot() || index == OFFHAND)) return false;
             var stack = mc.player.getInventory().getItem(index);
             return stack.isEmpty() || !item(stack).equals(entry.getValue());
         })) changed();
         if (dirty && --saveDelay <= 0) flush();
         Remote.tick(mc);
+        Feedback.tick(mc);
         while (OPTIONS.consumeClick()) {
             if (mc.screen == null) mc.setScreen(new OptionsPage());
         }
@@ -87,20 +100,54 @@ public final class Pocket {
         dirty = false;
     }
 
+    public static void shutdown() {
+        flush();
+        Prefs.drain();
+    }
+
+    static boolean playerSlot(int slot) {
+        return slot >= 0 && slot < 36 || slot == OFFHAND;
+    }
+
+    // Gameplay F sends a vanilla swap request. A server may delay or deny it.
+    // Observe the response without consuming the key or sending our own packet.
+    public static void watchHands(int slot) {
+        checkHands();
+        boolean main = favorite(slot), off = favorite(OFFHAND);
+        if (!main && !off) return;
+        var bag = Minecraft.getInstance().player.getInventory();
+        swap = new Hands(slot, bag.getItem(slot).copy(), bag.getItem(OFFHAND).copy(), main, off);
+        swapTicks = 60;
+    }
+
+    private static void checkHands() {
+        Hands previous = swap;
+        if (previous == null) return;
+        var bag = Minecraft.getInstance().player.getInventory();
+        if (ItemStack.matches(previous.main(), bag.getItem(OFFHAND)) &&
+                ItemStack.matches(previous.off(), bag.getItem(previous.slot()))) {
+            swap = null;
+            mark(previous.slot(), previous.offMarked());
+            mark(OFFHAND, previous.mainMarked());
+        } else if (--swapTicks <= 0) swap = null;
+    }
+
     private static String item(ItemStack stack) {
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
     static void mark(int slot, boolean value) {
         var stack = Minecraft.getInstance().player.getInventory().getItem(slot);
-        if (value && !stack.isEmpty()) marked.put(slot, item(stack));
-        else marked.remove(slot);
-        changed();
+        if (swap != null && (slot == swap.slot() || slot == OFFHAND)) swap = null;
+        if (value && !stack.isEmpty()) {
+            String id = item(stack);
+            if (!id.equals(marked.put(slot, id))) changed();
+        } else if (marked.remove(slot) != null) changed();
     }
 
     public static boolean favorite(int slot) {
         var player = Minecraft.getInstance().player;
-        if (slot < 0 || slot > 35 || player == null || !prefs().favorites || !marked.containsKey(slot)) return false;
+        if (!playerSlot(slot) || player == null || !prefs().favorites || !marked.containsKey(slot)) return false;
         var stack = player.getInventory().getItem(slot);
         return !stack.isEmpty() && item(stack).equals(marked.get(slot));
     }
@@ -158,12 +205,12 @@ public final class Pocket {
         pending = true;
         server.execute(() -> {
             var host = server.getPlayerList().getPlayer(id);
-            int count = host != null && host.level().dimension().equals(dimension)
-                    ? Deposit.run(host, expected, radius) : 0;
+            Feedback result = host != null && host.level().dimension().equals(dimension)
+                    ? Deposit.run(host, expected, radius) : new Feedback(false).reason("Stack stopped • World changed");
             mc.execute(() -> {
                 if (mc.player == player) {
                     pending = false;
-                    message(count > 0 ? "Stored " + count + " items" : "No matching storage with room");
+                    if (player.level().dimension().equals(dimension)) result.show(mc);
                 }
             });
         });
@@ -173,12 +220,12 @@ public final class Pocket {
         var mc = Minecraft.getInstance();
         if (!prefs().feedback || mc.player == null) return;
         status = text;
-        expires = System.currentTimeMillis() + 2400;
+        expires = System.currentTimeMillis() + (prefs().detailed ? 3200 : 2000);
         if (!Actions.visible(mc.screen)) mc.player.displayClientMessage(Component.literal(text), true);
     }
 
     static String status() {
-        return System.currentTimeMillis() < expires ? status : "";
+        return prefs().feedback && System.currentTimeMillis() < expires ? status : "";
     }
 }
 

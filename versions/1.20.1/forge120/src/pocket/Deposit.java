@@ -27,7 +27,15 @@ final class Deposit {
                 && storage.canOpen(player);
     }
 
-    private static List<Container> nearby(ServerPlayer player, int radius) {
+    private record Destination(Container inventory, BlockPos pos, boolean barrel) {}
+
+    private static final class Scan {
+        final List<Destination> destinations = new ArrayList<>();
+        boolean excluded;
+        boolean inaccessible;
+    }
+
+    private static Scan nearby(ServerPlayer player, int radius) {
         var level = player.serverLevel();
         var origin = player.blockPosition();
         var candidates = new ArrayList<Target>();
@@ -46,12 +54,20 @@ final class Deposit {
             }
         }
         candidates.sort(Comparator.comparingDouble(Target::distance).thenComparing(Target::pos));
-        var result = new ArrayList<Container>();
+        var scan = new Scan();
         var visited = new HashSet<BlockPos>();
         for (var target : candidates) {
             BlockPos pos = target.pos();
-            if (!visited.add(pos) || !(level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity storage)
-                    || !available(player, storage)) continue;
+            if (!visited.add(pos)) continue;
+            if (Exclusions.contains(level, pos)) {
+                scan.excluded = true;
+                continue;
+            }
+            if (!(level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity storage)
+                    || !available(player, storage)) {
+                scan.inaccessible = true;
+                continue;
+            }
             var state = storage.getBlockState();
             if (state.getBlock() instanceof ChestBlock chest) {
                 boolean paired = state.getValue(ChestBlock.TYPE) != ChestType.SINGLE;
@@ -59,46 +75,65 @@ final class Deposit {
                     var other = pos.relative(ChestBlock.getConnectedDirection(state));
                     if (chunks.getChunkNow(other.getX() >> 4, other.getZ() >> 4) == null
                             || !(level.getBlockEntity(other) instanceof ChestBlockEntity partner)
-                            || !available(player, partner)) continue;
+                            || !available(player, partner)) {
+                        scan.inaccessible = true;
+                        continue;
+                    }
                     visited.add(other);
                 }
                 Container joined = ChestBlock.getContainer(chest, state, level, pos, false);
-                if (joined != null && (!paired || joined.getContainerSize() == 54)) result.add(joined);
+                if (joined != null && (!paired || joined.getContainerSize() == 54)) scan.destinations.add(new Destination(joined, pos, false));
+                else scan.inaccessible = true;
             } else {
-                result.add(storage);
+                scan.destinations.add(new Destination(storage, pos, true));
             }
         }
-        return result;
+        return scan;
     }
 
     // Work on the server thread. Verify each slot independently against the click-time snapshot.
-    static int run(ServerPlayer player, ItemStack[] snapshot, int radius) {
+    static Feedback run(ServerPlayer player, ItemStack[] snapshot, int radius) {
+        var result = new Feedback(false);
         if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu
-                || !player.containerMenu.getCarried().isEmpty()) return 0;
-        var destinations = nearby(player, radius);
+                || !player.containerMenu.getCarried().isEmpty()) return result.reason("Stack stopped • Inventory in use");
+        var scan = nearby(player, radius);
+        if (scan.destinations.isEmpty()) {
+            if (scan.inaccessible && scan.excluded) return result.reason("Storage blocked or excluded");
+            if (scan.inaccessible) return result.reason("Storage blocked or locked • Check access");
+            if (scan.excluded) return result.reason("Storage excluded • Aim at it and press F8");
+            return result.reason("No matching storage within " + radius + " blocks");
+        }
         var inventory = player.getInventory();
-        int moved = 0;
-        for (int index = 0; index < snapshot.length; index++) {
+        boolean changed = false;
+        for (int index = 0; index < 36; index++) {
             // Give main inventory priority when only a few spaces remain.
             int slot = (index + 9) % 36;
             var stack = inventory.getItem(slot);
-            if (snapshot[slot] == null || stack.isEmpty() || !ItemStack.matches(stack, snapshot[slot])) continue;
-            int original = stack.getCount();
-            distribute(stack, destinations);
-            moved += original - stack.getCount();
+            if (snapshot[slot] == null) continue;
+            if (stack.isEmpty() || !ItemStack.matches(stack, snapshot[slot])) {
+                changed = true;
+                continue;
+            }
+            if (distribute(stack, scan.destinations, result)) result.left += stack.getCount();
             if (stack.isEmpty()) inventory.setItem(slot, ItemStack.EMPTY);
         }
-        if (moved > 0) {
+        if (result.moved > 0) {
             inventory.setChanged();
             player.inventoryMenu.broadcastChanges();
         }
-        return moved;
+        if (result.moved > 0 || result.left > 0) return result;
+        if (changed) return result.reason("Items changed • Try again");
+        if (scan.inaccessible && scan.excluded) return result.reason("No match \u2022 Some storage blocked or excluded");
+        if (scan.inaccessible) return result.reason("No matching items • Some storage unavailable");
+        if (scan.excluded) return result.reason("No matching items • Some storage excluded");
+        return result.reason("No matching items • Add a sample to storage");
     }
 
     // Fill existing stacks across all matching containers before using any empty slot.
-    static void distribute(ItemStack source, List<Container> destinations) {
-        var seeded = new ArrayList<Container>();
-        for (Container destination : destinations) {
+    private static boolean distribute(ItemStack source, List<Destination> destinations, Feedback result) {
+        var seeded = new ArrayList<Destination>();
+        for (Destination target : destinations) {
+            Container destination = target.inventory();
             boolean matches = false;
             for (int i = 0; i < destination.getContainerSize(); i++) {
                 var current = destination.getItem(i);
@@ -110,20 +145,24 @@ final class Deposit {
                     current.grow(count);
                     source.shrink(count);
                     destination.setChanged();
-                    if (source.isEmpty()) return;
+                    result.add(target.pos(), target.barrel(), count);
+                    if (source.isEmpty()) return true;
                 }
             }
-            if (matches) seeded.add(destination);
+            if (matches) seeded.add(target);
         }
-        for (Container destination : seeded) {
+        for (Destination target : seeded) {
+            Container destination = target.inventory();
             for (int i = 0; i < destination.getContainerSize(); i++) {
                 if (!destination.getItem(i).isEmpty() || !destination.canPlaceItem(i, source)) continue;
                 int count = Math.min(source.getCount(), Math.min(destination.getMaxStackSize(), source.getMaxStackSize()));
                 if (count <= 0) continue;
                 destination.setItem(i, source.split(count));
                 destination.setChanged();
-                if (source.isEmpty()) return;
+                result.add(target.pos(), target.barrel(), count);
+                if (source.isEmpty()) return true;
             }
         }
+        return !seeded.isEmpty();
     }
 }

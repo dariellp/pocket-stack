@@ -1,8 +1,9 @@
-$lib="$PSScriptRoot/libraries"
+param([string]$Runtime=$PSScriptRoot)
+$lib="$Runtime/libraries"
 $mc='1.20.1-20230612.114412'
 $fv='1.20.1-47.1.106'
-$profile=Get-Content "$PSScriptRoot/version.json" -Raw | ConvertFrom-Json
-$base=Get-Content "$PSScriptRoot/vanilla.json" -Raw | ConvertFrom-Json
+$profile=Get-Content "$Runtime/version.json" -Raw | ConvertFrom-Json
+$base=Get-Content "$Runtime/vanilla.json" -Raw | ConvertFrom-Json
 $paths=@()
 $ids=@{}
 foreach ($entry in ($profile.libraries+$base.libraries)) {

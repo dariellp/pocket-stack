@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $build = "$PSScriptRoot/build"
 $run = "$build/$([Guid]::NewGuid().ToString('N'))"
 $game = "$cache/named.jar"
-$name = 'pocket-stack-1.2.0-fabric-1.20.1'
+$name = 'pocket-stack-1.3.0-fabric-1.20.1'
 $tool = "$PSScriptRoot/tools/Remap.java"
 $remap = @('-Xmx1400m', '-XX:ActiveProcessorCount=3', '-cp', ($loaderLibs -join ';'), $tool)
 if (!(Test-Path -LiteralPath $game) -or (Get-Item $tool).LastWriteTime -gt (Get-Item $game).LastWriteTime) {
@@ -20,9 +20,11 @@ function Build-PocketJar([string]$Output, [string[]]$Sources, [string]$Resources
     $files = foreach ($src in $Sources) {
         (Get-ChildItem -LiteralPath "$PSScriptRoot/$src" -Recurse -Filter '*.java').FullName
     }
-    & "$Jdk/bin/javac.exe" -proc:none -encoding UTF-8 --release 17 -cp ($paths -join ';') -d $classes @files
+    if ($Resources -eq 'resources') { $files = @($files) + "$PSScriptRoot/../../modmenu/PocketMenu.java" }
+    & "$Jdk/bin/javac.exe" -implicit:none -sourcepath "$PSScriptRoot/../../modmenu/api" -proc:none -encoding UTF-8 --release 17 -cp ($paths -join ';') -d $classes @files
     if ($LASTEXITCODE) { throw 'Compilation failed' }
-    & "$Jdk/bin/jar.exe" --create --file "$run/$Output.jar" -C $classes . -C "$PSScriptRoot/$Resources" .
+    $branding = if ($Resources -eq 'resources') { @('-C',"$PSScriptRoot/../../../publishing",'pocket-stack.png') } else { @() }
+    & "$Jdk/bin/jar.exe" --create --file "$run/$Output.jar" -C $classes . -C "$PSScriptRoot/$Resources" . @branding
     if ($LASTEXITCODE) { throw 'Packaging failed' }
     & "$Jdk/bin/java.exe" @remap "$run/$Output.jar" "$build/$Output.jar" "$cache/intermediary.jar" "$cache/client.txt" $game
     if ($LASTEXITCODE) { throw 'Fabric remap failed' }

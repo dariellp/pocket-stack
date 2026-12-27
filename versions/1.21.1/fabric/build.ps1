@@ -18,14 +18,20 @@ function Build-PocketJar([string]$Name, [string]$Sources, [string]$Resources) {
     $classes = "$run/$Name"
     New-Item -ItemType Directory -Path $classes -Force | Out-Null
     $files = (Get-ChildItem -LiteralPath "$PSScriptRoot/$Sources" -Recurse -Filter '*.java').FullName
-    & "$Jdk/bin/javac.exe" -proc:none -encoding UTF-8 --release 21 -cp ($paths -join ';') -d $classes @files
+    if ($Name -eq 'test-creative') {
+        $files=@($files | Where-Object { [IO.Path]::GetFileName($_) -ne 'Smoke.java' }) + "$PSScriptRoot/creative-test/Smoke.java"
+    }
+    if ($Resources -eq 'resources') { $files = @($files) + "$PSScriptRoot/../../modmenu/PocketMenu.java" }
+    & "$Jdk/bin/javac.exe" -implicit:none -sourcepath "$PSScriptRoot/../../modmenu/api" -proc:none -encoding UTF-8 --release 21 -cp ($paths -join ';') -d $classes @files
     if ($LASTEXITCODE) { throw "Compilation failed" }
-    & "$Jdk/bin/jar.exe" --create --file "$run/$Name.jar" -C $classes . -C "$PSScriptRoot/$Resources" .
+    $branding = if ($Resources -eq 'resources') { @('-C',"$PSScriptRoot/../../../publishing",'pocket-stack.png') } else { @() }
+    & "$Jdk/bin/jar.exe" --create --file "$run/$Name.jar" -C $classes . -C "$PSScriptRoot/$Resources" . @branding
     if ($LASTEXITCODE) { throw "Jar failed" }
     & "$PSScriptRoot/tools/remap.ps1" -Install $Install -Jdk $Jdk -InputJar "$run/$Name.jar" -OutputJar "$build/$Name.jar"
 }
-Build-PocketJar 'pocket-stack-1.2.0-fabric-1.21.1' 'src' 'resources'
+Build-PocketJar 'pocket-stack-1.3.0-fabric-1.21.1' 'src' 'resources'
 if ($Test) {
-    $paths += "$run/pocket-stack-1.2.0-fabric-1.21.1"
+    $paths += "$run/pocket-stack-1.3.0-fabric-1.21.1"
     Build-PocketJar 'test-only' 'test/pocket' 'test/resources'
+    Build-PocketJar 'test-creative' 'test/pocket' 'test/resources'
 }

@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$release=[IO.Compression.ZipFile]::OpenRead((Resolve-Path 'build/pocket-stack-1.2.0-forge-1.20.1.jar'))
+$release=[IO.Compression.ZipFile]::OpenRead((Resolve-Path 'build/pocket-stack-1.3.0-forge-1.20.1.jar'))
 try {
     foreach($m in 'survival','creative') {
         $test=[IO.Compression.ZipFile]::Open((Resolve-Path "build/test-$m.jar"),[IO.Compression.ZipArchiveMode]::Update)

@@ -21,4 +21,4 @@ foreach ($entry in @($profile.libraries) + @($base.libraries)) {
     $seen[$id] = $true
     $paths += $path
 }
-$jarName = 'pocket-stack-1.2.0-neoforge-1.21.1'
+$jarName = 'pocket-stack-1.3.0-neoforge-1.21.1'

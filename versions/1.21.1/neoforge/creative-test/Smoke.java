@@ -175,11 +175,17 @@ public final class Smoke {
                     check(Pocket.favorite(12)&&p.getInventory().getItem(12).getCount()==5&&p.containerMenu.getCarried().isEmpty(),
                           "trash click restored favorite");
                     ui.split(12);
-                    check(Pocket.favorite(12)&&Pocket.holdingFavorite()&&p.containerMenu.getCarried().getCount()==3,
-                          "split favorite keeps both halves protected");
-                    ui.click(1,1);
-                    check(Pocket.favorite(12)&&p.getInventory().getItem(12).getCount()==5,"outside restored split");
+                    check(Pocket.favorite(12)&&!Pocket.carrying()&&p.containerMenu.getCarried().getCount()==3,
+                          "Creative split portion is unmarked");
                     ui.slot(12,false);
+                    check(Pocket.favorite(12)&&p.getInventory().getItem(12).getCount()==5,"Creative recombined original");
+                    ui.slot(12,false);
+                    ui.slot(45,false);
+                    check(Pocket.favorite(40) && p.getOffhandItem().getCount()==5, "Creative favorite moved into offhand");
+                    ui.slot(45,true);
+                    check(!Pocket.favorite(40) && p.containerMenu.getCarried().isEmpty(),"Creative unmark offhand");
+                    ui.slot(45,true);
+                    ui.slot(45,false);
                     ui.slot(10,false);
                     check(Pocket.favorite(10)&&!Pocket.favorite(12),"moved back with marker");
                     ui.slot(10,false);

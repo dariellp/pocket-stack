@@ -3,7 +3,7 @@
   "package": "pocket.fixture",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "Game"
+    "Game", "PickupCue", "StorageSparks"
   ],
   "injectors": {
     "defaultRequire": 1

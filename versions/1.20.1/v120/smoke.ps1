@@ -18,7 +18,7 @@ foreach ($test in $modes) {
     $mapped = "$sandbox/.fabric/remappedJars/minecraft-1.20.1-0.19.5"
     New-Item -ItemType Directory -Path $mapped -Force | Out-Null
     Copy-Item -LiteralPath $intermediary -Destination $mapped
-    Copy-Item -LiteralPath "$PSScriptRoot/build/pocket-stack-1.2.0-fabric-1.20.1.jar","$PSScriptRoot/build/test-$test.jar" -Destination "$sandbox/mods"
+    Copy-Item -LiteralPath "$PSScriptRoot/build/pocket-stack-1.3.0-fabric-1.20.1.jar","$PSScriptRoot/build/test-$test.jar" -Destination "$sandbox/mods"
     @('version:3465','tutorialStep:none','onboardAccessibility:false','pauseOnLostFocus:false','guiScale:2',
       'renderDistance:4','simulationDistance:5','soundCategory_master:0.0','maxFps:60') |
         Set-Content "$sandbox/options.txt" -Encoding ascii

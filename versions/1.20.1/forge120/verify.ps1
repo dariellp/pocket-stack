@@ -7,7 +7,7 @@ $jars=@("$lib/net/minecraftforge/forge/$fv/forge-$fv-client.jar",
     "$lib/net/minecraftforge/forge/$fv/forge-$fv-universal.jar",
     "$lib/net/minecraftforge/javafmllanguage/$fv/javafmllanguage-$fv.jar",
     "$lib/net/minecraftforge/fmlcore/$fv/fmlcore-$fv.jar")+$paths
-$targets=@('pocket-stack-1.2.0-forge-1.20.1')
+$targets=@('pocket-stack-1.3.0-forge-1.20.1')
 if ($Test) { $targets+=@('test-survival','test-creative') }
 foreach ($name in $targets) {
     & "$Jdk/bin/java.exe" '-Xmx512m' '-XX:ActiveProcessorCount=2' -cp $cp "$PSScriptRoot/tools/Verify.java" "$PSScriptRoot/build/$name.jar" @jars

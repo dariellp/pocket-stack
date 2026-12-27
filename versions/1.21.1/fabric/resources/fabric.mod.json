@@ -1,10 +1,28 @@
 {
   "schemaVersion": 1,
   "id": "pocketstack",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "Pocket Stack",
-  "description": "Quick-stack matching items and mark favorite inventory stacks.",
+  "description": "Press K or click Stack to put matching items into nearby chests and barrels.\n\nAlt + left-click a stack to protect it from quick stacking and accidental drops. Press F8 to adjust range, hotbar use and the Stack button.\n\nWorks in Survival and Creative. On servers, storage must be within normal reach.",
+  "authors": ["dariellp"],
+  "license": "All Rights Reserved",
+  "icon": "pocket-stack.png",
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/pocket-stack",
+    "issues": "https://github.com/dariellp/pocket-stack/issues",
+    "sources": "https://github.com/dariellp/pocket-stack"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "pocketstack.link.modrinth": "https://modrinth.com/mod/pocket-stack"
+      }
+    }
+  },
   "environment": "client",
+  "entrypoints": {
+    "modmenu": ["pocket.PocketMenu"]
+  },
   "mixins": [
     "pocketstack.mixins.json"
   ],

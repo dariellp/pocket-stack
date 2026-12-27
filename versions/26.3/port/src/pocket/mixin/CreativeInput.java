@@ -28,13 +28,13 @@ abstract class CreativeInput {
             ci.cancel();
             return;
         }
-        if (Pocket.holdingFavorite() && (trash || id == -999 || type == ContainerInput.THROW)) {
+        if (Pocket.holdingFavorite() && type != ContainerInput.QUICK_CRAFT && (trash || id == -999 || type == ContainerInput.THROW)) {
             Actions.restore(menu);
             ci.cancel();
             return;
         }
         // Catalog slots can replace or erase the cursor without a normal inventory click.
-        if (Pocket.holdingFavorite() && (Actions.index(slot) < 0 || type == ContainerInput.CLONE)) {
+        if (Pocket.holdingFavorite() && type != ContainerInput.QUICK_CRAFT && (Actions.index(slot) < 0 || type == ContainerInput.CLONE)) {
             ci.cancel();
             return;
         }

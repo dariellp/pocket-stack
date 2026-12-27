@@ -18,4 +18,4 @@ foreach ($entry in @($profile.libraries) + @($base.libraries)) {
     $seen[$id] = $true
     $paths += $path
 }
-$jarName = 'pocket-stack-1.2.0-forge-1.21.1'
+$jarName = 'pocket-stack-1.3.0-forge-1.21.1'

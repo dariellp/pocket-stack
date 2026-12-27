@@ -206,13 +206,19 @@ public final class Smoke {
                     KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(70)); // F
                 }
                 case 11 -> {
-                    check(bag.getItem(0).getCount() == 7 && p.getOffhandItem().isEmpty() && Pocket.favorite(0),
-                            "gameplay offhand key retains selected favorite");
+                    if (p.getOffhandItem().isEmpty()) return;
+                    check(bag.getItem(0).isEmpty() && p.getOffhandItem().getCount() == 7
+                            && Pocket.favorite(40) && !Pocket.favorite(0), "F moves favorite to offhand");
+                    KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(70));
+                }
+                case 12 -> {
+                    if (bag.getItem(0).isEmpty()) return;
+                    check(Pocket.favorite(0) && !Pocket.favorite(40), "F returns marker to main hand");
                     Pocket.prefs().hotbar = true;
                     ui = new TestInventory(mc);
                     mc.setScreen(ui);
+                    ui.stack();
                 }
-                case 12 -> ui.stack();
                 case 13 -> server(mc, host -> verify(host, 73, 7, 0, "hotbar enabled, favorite retained"));
                 case 14 -> {
                     ui.slot(36, true);
@@ -222,12 +228,38 @@ public final class Smoke {
                 case 15 -> server(mc, host -> verify(host, 80, 0, 0, "hotbar enabled, unfavorited hand stored"));
                 case 16 -> {
                     check(mc.screen == ui && bag.getItem(0).isEmpty() && Pocket.favorite(10), "inventory remains open");
+                    ui.slot(10, false);
+                    for (int step = 0; step < 3; step++)
+                        mc.gameMode.handleInventoryMouseClick(p.containerMenu.containerId, step == 1 ? 13 : -999, step,
+                                net.minecraft.world.inventory.ClickType.QUICK_CRAFT, p);
+                    check(Pocket.favorite(13) && bag.getItem(13).getCount() == 5 && !Pocket.favorite(10)
+                            && p.inventoryMenu.getCarried().isEmpty(), "drag placement retains original favorite");
+                    ui.slot(13, false);
+                    ui.slot(10, false);
                     ui.split(10);
-                    check(bag.getItem(10).getCount() == 2 && Pocket.favorite(10) && Pocket.holdingFavorite()
-                            && p.inventoryMenu.getCarried().getCount() == 3, "right-click split protects both halves");
-                    ui.click(1, 1, 0);
+                    check(bag.getItem(10).getCount() == 2 && Pocket.favorite(10) && !Pocket.carrying()
+                            && p.inventoryMenu.getCarried().getCount() == 3, "split leaves only original marked");
+                    ui.slot(10, false);
                     check(bag.getItem(10).getCount() == 5 && Pocket.favorite(10) && p.inventoryMenu.getCarried().isEmpty(),
-                            "outside click restores split to original stack");
+                            "merged portion leaves original marked");
+                    ui.slot(10, false);
+                    ui.split(13);
+                    check(bag.getItem(13).getCount() == 1 && !Pocket.favorite(13)
+                            && Pocket.carrying() && p.inventoryMenu.getCarried().getCount() == 4,
+                            "placing one leaves only cursor marked");
+                    ui.slot(45, false);
+                    check(Pocket.favorite(40) && p.getOffhandItem().getCount() == 4, "place favorite in offhand");
+                    ui.slot(45, true);
+                    check(!Pocket.favorite(40) && p.inventoryMenu.getCarried().isEmpty(), "unmark offhand");
+                    ui.slot(45, true);
+                    ui.drop(45);
+                    check(Pocket.favorite(40) && p.getOffhandItem().getCount() == 4, "Alt-click offhand protects Q");
+                    ui.slot(45, false);
+                    ui.slot(10, false);
+                    ui.slot(13, false);
+                    ui.slot(10, false);
+                    check(Pocket.favorite(10) && bag.getItem(10).getCount() == 5 && !Pocket.favorite(40)
+                            && p.inventoryMenu.getCarried().isEmpty(), "rapid favorite moves conserve count and marker");
                     mc.setScreen(null);
                 }
                 case 17 -> {
@@ -242,20 +274,37 @@ public final class Smoke {
                     check(mc.screen instanceof OptionsPage, "F8 opens settings");
                     var page = (OptionsPage) mc.screen;
                     var prefs = Pocket.prefs();
-                    settingsClick(page, true, 70, 39);
-                    settingsClick(page, false, 70, 140);
-                    check(!prefs.hotbar && !prefs.button, "toggle off hotbar and button");
-                    settingsClick(page, true, 70, 39);
-                    settingsClick(page, false, 70, 140);
-                    settingsClick(page, true, 147, 63);
-                    settingsClick(page, false, 53, 164);
-                    settingsClick(page, true, 118, 164);
+                    settingsClick(page, true, 70, 73);
+                    check(!prefs.hotbar,"toggle off hotbar");
+                    settingsClick(page, true, 70, 73);
+                    settingsClick(page, true, 147, 97);
+                    settingsClick(page, false, 145, 30);
+                    settingsClick(page, false, 95, 73);
+                    check(prefs.feedback && !prefs.detailed,"minimal notifications");
+                    settingsClick(page, false, 95, 73);
+                    check(!prefs.feedback && Pocket.status().isEmpty(),"notifications off");
+                    settingsClick(page, false, 95, 73);
+                    settingsClick(page, false, 66, 97);
+                    settingsClick(page, true, 66, 97);
+                    check(prefs.feedback && prefs.detailed && !prefs.sound && !prefs.highlights,"detailed text without effects");
+                    settingsClick(page, false, 66, 97);
+                    settingsClick(page, true, 66, 97);
+                    settingsClick(page, true, 80, 30);
+                    settingsClick(page, false, 70, 73);
+                    settingsClick(page, true, 70, 73);
+                    check(!prefs.button && prefs.compact,"button hidden and compact mode enabled");
+                    settingsClick(page, false, 70, 73);
+                    settingsClick(page, false, 140, 121);
+                    check(prefs.offsetX==-78 && prefs.offsetY==0,"compact button centered");
+                    settingsClick(page, true, 70, 73);
+                    settingsClick(page, false, 53, 97);
+                    settingsClick(page, true, 118, 97);
                     check(prefs.range == 24 && prefs.hotbar && prefs.button && prefs.offsetX < -38 && prefs.offsetY > 0,
                             "range and position sliders, toggles on");
                     settingsClick(page, true, 70, 207);
                     var saved = Prefs.read();
                     check(mc.screen == null && saved.range == 24 && saved.offsetX == prefs.offsetX
-                            && saved.offsetY == prefs.offsetY && saved.hotbar && saved.button, "Done saves options");
+                            && saved.offsetY == prefs.offsetY && saved.hotbar && saved.button && saved.detailed && saved.sound && saved.highlights && !saved.compact, "Done saves options");
                 }
                 case 19 -> server(mc, host -> {
                     var level = host.serverLevel();
@@ -311,6 +360,8 @@ public final class Smoke {
                             "repositioned button fills four spaces from main before hand, skips empty chest");
                 });
                 case 24 -> {
+                    check(Pocket.status().equals("Stored 4 items • 1 chest • 16 left (full)"),
+                            "only matching leftovers counted: " + Pocket.status());
                     mc.setScreen(null);
                     server(mc, host -> {
                         var level = host.serverLevel();
@@ -371,9 +422,29 @@ public final class Smoke {
                 }
                 case 29 -> {
                     if (bag.getItem(9).getCount()!=8 || bag.getItem(11).getCount()!=9) return;
+                    var left = chest.offset(-21,0,0);
+                    var right = chest.offset(-20,0,0);
+                    if (!mc.level.getBlockState(left).is(Blocks.CHEST)) return;
+                    Exclusions.toggle(mc.level, left);
+                    check(Exclusions.contains(mc.level, left) && Exclusions.contains(mc.level, right),
+                            "excluding one half protects both");
+                    check(!Prefs.read().excluded.isEmpty(), "exclusion saved");
+                    server(mc, host -> {
+                        ItemStack[] onlySand = new ItemStack[36];
+                        onlySand[9] = host.getInventory().getItem(9).copy();
+                        String result = Deposit.run(host, onlySand, 24).text(true);
+                        check(host.getInventory().getItem(9).getCount() == 8 && result.contains("excluded"),
+                                "excluded storage skipped with feedback, sand=" + host.getInventory().getItem(9).getCount() + ", " + result);
+                    });
+                }
+                case 30 -> {
+                    var right = chest.offset(-20,0,0);
+                    Exclusions.toggle(mc.level, right);
+                    check(!Exclusions.contains(mc.level, right) && !Exclusions.contains(mc.level, chest.offset(-21,0,0)),
+                            "include from opposite half");
                     KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(75));
                 }
-                case 30 -> server(mc, host -> {
+                case 31 -> server(mc, host -> {
                     var world = host.serverLevel();
                     var base = chest.offset(-18,0,0);
                     var first = (Container)world.getBlockEntity(base.offset(-3,0,0));
@@ -385,11 +456,11 @@ public final class Smoke {
                     check(java.util.Arrays.equals(counts,new int[]{5,68,64,60}) && host.getInventory().getItem(11).isEmpty(),
                             "blocked chest skipped, barrels at 4 and 24 used, 25 excluded " + java.util.Arrays.toString(counts));
                 });
-                case 31 -> {
+                case 32 -> {
                     ui = new TestInventory(mc);
                     mc.setScreen(ui);
                 }
-                case 32 -> {
+                case 33 -> {
                     ui.slot(10,false);
                     ui.onClose();
                     check(mc.screen==null && p.inventoryMenu.getCarried().isEmpty() && bag.getItem(10).getCount()==5
@@ -399,7 +470,7 @@ public final class Smoke {
                                 "server confirms favorite after close");
                     });
                 }
-                case 33 -> {
+                case 34 -> {
                     System.out.println("[PocketSmoke] PASS ALL");
                     finish(mc);
                     return;
