@@ -1,19 +1,41 @@
-# Build and test guide
+# Testing and evidence
 
-## Builds
+Use the [build guide](BUILDING.md) and a disposable desktop environment. Drivers modify inventory, settings and worlds and exit the client. Never install them in a play profile. Run only the modes affected during development. Before a stable release test all supported combinations. Keep logs and unredacted screenshots out of Git.
 
-Use the PowerShell 7 scripts and README inside the selected directory from a source checkout. The scripts use a local Minecraft installation and verified dependencies. Do not commit downloaded libraries, decompiled files, worlds, profile data, generated classpaths, credentials or logs.
+## Automated paths
 
-| Target | Source path | Runtime |
-| --- | --- | --- |
-| 26.3 all loaders | [port](../versions/26.3/port/) | Java 25 |
-| 1.21.11 Fabric | [v12111](../versions/1.21.11/v12111/) | Java 21 |
-| 1.21.11 Forge and NeoForge | [fml](../versions/1.21.11/fml/) | Java 21 |
-| 1.21.1 | [one directory per loader](../versions/1.21.1/) | Java 21 |
-| 1.20.1 Fabric | [v120](../versions/1.20.1/v120/) | Java 17 target, tested on Java 21 |
-| 1.20.1 Forge and NeoForge | [forge120](../versions/1.20.1/forge120/) | Java 17 target, tested on Java 21 |
+After a matching test build, choose the smallest applicable command from the root. These alternatives launch Minecraft.
 
-Never put test drivers into a real play profile. They change inventory and world contents, adjust options and exit automatically. Only distribute the release named `pocket-stack-1.3.0-<loader>-<game>.jar`. Minecraft 1.20.1 uses the same Forge binary for both Forge and NeoForge.
+```powershell
+# Fabric 26.3 Survival
+./check-gameplay.ps1
+# Target a pair of modes
+./check-gameplay.ps1 -Game 26.3 -Loader fabric -Mode survival,creative
+# Three separate launches, A then B then A in one disposable directory
+./versions/26.3/port/run.ps1 -Loader fabric -Mode persistence
+# Full local matrix after a full test build. Add the same 1.21.1 Forge override used for the build, if needed.
+./check-gameplay.ps1 -Game 26.3,1.21.11,1.21.1,1.20.1 -Loader fabric,forge,neoforge -Mode survival,creative
+```
+
+[check-gameplay.ps1](../check-gameplay.ps1) records per-case results in ignored `work/qa-*/results.csv`. Inspect failures in the run directory and confirm the driver reached its final checks. Local drivers exercise game input, inventory moves and integrated server counts. Coverage varies by port. The [26.3 runner](../versions/26.3/port/run.ps1) accepts `-GuiScale 2` or `3` and optional `-ModMenuJar` and `-FabricApiJar`. Inspect screenshots for button visibility and matching click targets. The automated 26.3 client starts muted. Use [manual checks](PLAYTEST.md) for audibility, physical Alt, slight drags, responsiveness, configuration migration and actual mod combinations.
+
+## Dedicated paths
+
+Only run on a trusted machine with authorization for a disposable server and acceptance of the [Minecraft EULA](https://www.minecraft.net/en-us/eula). The explicit `-AcceptEula` writes acceptance there. Use the matching official server JAR with the manifest hash check. Keep listeners on 127.0.0.1, randomized allowlisted non-operators, administration off, and firewall and router unchanged. Local offline fixtures lack identity authentication. Confirm process shutdown and a closed port even on failure.
+
+```powershell
+./check-gameplay.ps1 -Game 26.3 -Loader fabric -Mode shared -DelayMs 300 -ServerJar ./work/guest26-server.jar -AcceptEula
+```
+
+- **Shared** on 26.3 runs two clients and a delayed inbound path (100–500 ms setting). Check actual overlap, final chest and player counts, drops and shutdown in `checks.log`. Include Forge and NeoForge before release. Delay alone cannot model packet loss.
+- **Single guest** on 26.3 uses [guest.ps1](../versions/26.3/port/guest.ps1) without `-Shared`. It checks a different set of checkpoints. The older example below describes that scenario.
+- **Legacy guests** use the [multiplayer harness](../versions/multiplayer/README.md) for 1.21.11 and 1.20.1. The separate 1.21.1 adaptation was found in private test files. It still needs review and validation before inclusion. See [recovery status](DEVELOPMENT_STATUS.md#open-risks-and-suggested-priorities). The root runner's local modes cannot stand in for it.
+
+## Recording a result
+
+Record version or commit, actual JAR or production-class comparison, game, loader, Java, mode, fixture, counts, failures and retries. State whether a check was executed, reviewed from existing evidence or unavailable. A combined test JAR can differ from the shipped JAR. Validate release packaging separately. Keep a short versioned summary here and move long investigations to historical notes.
+
+Useful future automation includes malformed and foreign configuration cases, item conservation under correction and cancellation, a reproducible 1.21.1 guest and visible-button versus click-target checks at narrow scales. These are proposals.
 
 ## 1.3.0 release checks · 26–27 December 2026
 
@@ -51,7 +73,7 @@ The tests used loopback only, a one-player allowlist, no operators, disabled com
 
 See [the older-version fixture](../versions/multiplayer/) for setup and verification.
 
-### Repeating the 26.3 multiplayer test
+### Historical single-guest 26.3 procedure
 
 Only on a machine where you agree to the [Minecraft EULA](https://www.minecraft.net/en-us/eula). Read the scripts before use. The explicit `-AcceptEula` switch writes acceptance inside the disposable server directory. Use only Mojang's official 26.3 server JAR matching the version manifest. The harness checks its SHA-1 before launch.
 
@@ -61,7 +83,7 @@ Only on a machine where you agree to the [Minecraft EULA](https://www.minecraft.
 
 The harness is for offline fixtures on this PC only. It uses a randomized, allowlisted, non-operator player. Offline mode does not authenticate identities, so never expose it to a network. Binding to 127.0.0.1 limits network access to this computer. Other local processes are still part of the trust boundary. No firewall or router changes are needed. The process is stopped in a finally block, with a timeout fallback.
 
-### Independent server checks for 26.3
+### Historical 1.2.0 single-guest checkpoints for 26.3
 
 All three releases matched the production classes loaded by the three clients. Each server recorded one join. The test ran Survival then Creative. Initial storage held 60 stone and 60 gravel. The distant chest held 8 dirt.
 

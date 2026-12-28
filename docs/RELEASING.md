@@ -16,18 +16,51 @@ Fixes during testing stay on the same target. For example, a change after `1.3.0
 
 Use the same mod version across equivalent ports. Keep the loader and Minecraft version in the file name, separate from the mod version. For example, `pocket-stack-1.3.0-beta.2-fabric-26.3.jar` becomes `pocket-stack-1.3.0-fabric-26.3.jar` for the stable build. Keep branch names and internal build IDs out of public versions.
 
-Check that loader manifests, build and test scripts, filenames, and release notes agree. For a stable release, use a Git tag such as `v1.3.0` and a listing title such as **Pocket Stack 1.3.0 — Inventory & Favorites Update**. Preserve previously distributed artifacts and their checksums. Version selection does not authorize a commit, push, tag or publication.
+Check that loader manifests, build and test scripts, filenames, and release notes agree. For a stable release, use a Git tag such as `v1.3.0` and a listing title such as `Pocket Stack 1.3.0 | 26.3 | Fabric`. Preserve previously distributed artifacts and their checksums. Version selection does not authorize a commit, push, tag or publication.
 
-See the [1.3.0 worksheet](../publishing/1.3.0/README.md) for the current file matrix and Modrinth process. Keep the unlisted project visibility and disclosure in place.
+See the [1.3.0 worksheet](../publishing/1.3.0/README.md) for historical project fields. Keep the unlisted project visibility and disclosure in place.
 
-## Release checklist
+## Prepare a candidate
 
-1. Pick the game and loader. Build from the matching source directory. Keep the development JAR, mappings and Minecraft downloads local.
-2. Run both local modes. Check the visible Stack button, gold markers, K, F8, the 12- and 22-block comparison, matching stacks, and restoration after closing. Run the dedicated fixture where supported. Record the precise coverage in TESTING.md.
-3. Inspect each JAR for loader metadata, version, mixin config and production classes. Exclude test code and all Minecraft dependencies. Record SHA-256 with `Get-FileHash`.
-4. Review `git status`, `git diff` and `git diff --cached`. Commit only source, tooling, documentation and approved media. Push to the [public repository](https://github.com/dariellp/pocket-stack). Tag the commit used for the release and preserve the matching build outputs.
-5. Use one CurseForge Minecraft Mods project. Match the listing, issue tracker, source, logo, and license to this repository. Upload each release JAR separately with its exact Minecraft and loader tags. The 1.20.1 Forge binary also runs on NeoForge 47.1.106. Do not tag a different game version because its number looks similar.
-6. Check moderation and file status in the [author dashboard](https://authors.curseforge.com/). A submission can require changes. Verify the approved public download before announcing it.
-7. Keep bug reports reproducible. Ask for the build, loader, game mode, inventory slot and steps. Never request passwords, private server addresses or unredacted account logs.
+1. Start in a separate worktree or copy with reviewed local changes. Protect prior tags, original packages, checksums and listing records. Never replace an already published binary with different bytes under the same version. Inventory existing local outputs before any build.
+2. Search for the previous mod version in loader manifests, build, run, verification and guest scripts. Review each occurrence. Leave prior release evidence intact. [check_release.py](../publishing/check_release.py) takes the tag from the 26.3 Fabric manifest. Other ports also embed literal names. Compare the target list with both root runners and [prepare_uploads.py](../publishing/prepare_uploads.py), which expects 11 files.
+3. Create `publishing/<stable-target>/` with `summary.txt`, `description.md` and `changelog.md` even for a beta rehearsal. Describe player-visible behavior, limits, upgrade steps and supported loaders. Update the root README, mod metadata and current status as appropriate. Keep changelogs and release hashes for earlier versions intact.
+4. For config changes preserve existing keys and disabled preferences, document precedence and backup steps, test legacy and foreign files and restart the client. Explain any incompatible change before choosing the major version. See [migration details](ARCHITECTURE.md#persistence-and-migration).
+5. Use the [full build](BUILDING.md#full-build) and [QA matrix](TESTING.md), including dedicated checks where supported. Record failures, retries, private prerequisites and gaps. Check screenshots, player counts and test-class isolation. After beta approval remove the suffix, rebuild and validate the **final** version.
+
+## Package in a fresh workspace
+
+A full normal build must already exist. Use the Python executable from the build guide. The following commands write files. Choose a new staging path each time.
+
+```powershell
+./build-release.ps1 -PackageOnly -NoIcon -Python $py
+& $py ./publishing/prepare_uploads.py --output ./outputs/ready-new
+```
+
+For a beta add `--preview` to the second command and use a separate test directory. Never upload that preview. Packaging checks production metadata, test exclusions, icon content and selected source timestamps. It cannot prove the build corresponds to a Git commit. A logo change can invalidate normal JAR comparisons. Regenerate normal inputs in the working copy rather than editing approved files.
+
+The upload helper checks both normal and icon-free sets, produces `files.csv`, notes, hashes and JARs and uploads nothing. Inspect each row and compare production contents. Save the **distribution** SHA-256 list under the versioned publishing directory. Keep runtime downloads, caches, raw evidence, private artwork sources and staging trees out of Git.
+
+## Verify an existing distribution
+
+Read-only example for the 1.3.0 icon-free files in the original local layout. A clone needs the corresponding JARs first. A matching digest verifies the file against the recorded list, without proving hosting status.
+
+```powershell
+$rows = Get-Content ./publishing/1.3.0/SHA256SUMS.txt
+if ($rows.Count -ne 11) { throw 'Unexpected release list' }
+foreach ($row in $rows) {
+    $digest, $name = $row -split '\s+', 2
+    if ($name -notmatch '^pocket-stack-1\.3\.0-(fabric|forge|neoforge)-([0-9.]+)\.jar$') { throw $name }
+    $file = "./outputs/no-icon/$($Matches[2])/$name"
+    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash -ne $digest) { throw $name }
+}
+```
+
+## Publish only with owner authorization
+
+- **GitHub** Review unstaged, staged and untracked files. Check source, tests, guides, license, issue links, disclosure and approved media. Commit only reviewed changes. Push the intended branch to the [repository](https://github.com/dariellp/pocket-stack) and tag the exact release commit when authorized. Verify the remote tag. A source tag alone does not upload mod files.
+- **CurseForge** Use the [existing listing](https://www.curseforge.com/minecraft/mc-mods/pocket-stack) in the [author dashboard](https://authors.curseforge.com/). Upload one stable client JAR per CSV row with its exact loader, game version, title and changelog. Check moderation and available downloads.
+- **Modrinth** Add versions to the [existing unlisted project](https://modrinth.com/mod/pocket-stack). Use the same icon-free files and exact tags, retain client-only installation, AI disclosure and visibility. Mod Menu is optional on Fabric. Review [art guidance](ICON_BRIEF.md) and [platform policy](https://support.modrinth.com/en/articles/16551575-disclosure-and-usage-of-ai) before changing artwork.
+- **Both sites** The 1.20.1 Forge file also serves NeoForge 47.1.106. Do not substitute an adjacent version or create duplicates. Check existing entries before retrying uploads. Review descriptions, summaries, current gameplay screenshots, captions, links and previous downloads. Record file IDs, moderation outcomes and links. Verify downloaded hashes and smoke-test the installed release in a disposable profile before announcing availability.
 
 See the [CurseForge submission guide](https://support.curseforge.com/support/solutions/articles/9000197241-creating-and-submitting-a-project) and [moderation policy](https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies).

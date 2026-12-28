@@ -1,5 +1,7 @@
 # How Pocket Stack was made
 
+These notes describe the original implementation through 1.2.0. For current behavior use [features](FEATURES.md) and [architecture](ARCHITECTURE.md).
+
 ## Starting point
 
 The goal was Terraria-style quick stacking and favorites while keeping Minecraft's own inventory controls. Opening Minecraft's inventory interrupts movement. A gameplay shortcut solves the common “walk past storage and unload” case without changing how movement works while a screen is open.
@@ -14,7 +16,7 @@ The original target was Fabric 1.21.1. Tests used fresh worlds, followed by a se
 - **Deposit** runs on the integrated server thread. It checks loaded chunks, storage access, blocked lids, both halves of double chests, stack components and available space. Rechecking the inventory protects against a slot changing while the request is queued.
 - **Remote** uses ordinary client container interactions. It waits for menu contents, checks the menu, skips mismatches and closes the menu before moving on. This mode has no server plugin and cannot grant remote access.
 - **Actions and the input mixins** handle marking, picking up, splitting, restoring and drawing. Marks are scoped by player and world or server, slot and item type. They are local to the client and do not change item metadata. Replacing an item with an identical type in a marked slot can inherit that mark.
-- **Prefs and OptionsPage** store settings in the profile's `config/pocketstack.json`. The Creative button is constrained to the free panel so it cannot cover a slot or tab.
+- **Prefs and OptionsPage** store settings in the profile's `config/pocketstack.json` in 1.2.0. Version 1.3.0 uses `config/dariellp-pocket-stack.json` with a guarded legacy import. The Creative button is constrained to the free panel so it cannot cover a slot or tab.
 
 ## What testing changed
 

@@ -1,5 +1,7 @@
 # Pocket Stack 1.3.0 • publishing worksheet
 
+**Historical worksheet.** Preserve the released files. For a new version use the [current release guide](../../docs/RELEASING.md). The [recorded hashes](SHA256SUMS.txt) cover the icon-free distribution. The CSV is generated locally. The preparation steps below describe this release only.
+
 This directory contains the release materials for the existing projects. Use the same version and file on both platforms. The preview is a rehearsal and must never be published as a stable release.
 
 ## Owner review
@@ -11,16 +13,16 @@ This directory contains the release materials for the existing projects. Use the
 
 ## Local preparation after approval
 
-1. For a new stable build change all beta tags in source manifests and build and test filenames to 1.3.0 in the development worktree. Rebuild with the documented dependencies. Run both local modes and the applicable server tests. Review the scope in docs/DEVELOPMENT_STATUS.md. Keep checksum records for earlier builds.
-2. Run the checks below from the repository root. Set $py to a Python 3.11+ interpreter. Supply the prepared Forge path if needed. For a beta rehearsal add --preview and use a separate new directory. The script refuses a stable package for a beta tag and will not replace an existing directory.
+1. For the 1.3.0 stable build change all beta tags in source manifests and build and test filenames to 1.3.0 in the development worktree. Rebuild with the documented dependencies. Run both local modes and the applicable server tests. Review the scope in docs/DEVELOPMENT_STATUS.md. Keep checksum records for earlier builds.
+2. Run the checks below from the repository root. Set $py to a Python 3.11+ interpreter. Add -Forge1211Install with the prepared absolute path to both runners if needed. For a beta rehearsal add --preview and use a separate new directory. The script refuses a stable package for a beta tag and will not replace an existing directory.
 3. Compare packaged hashes with the approved files. The icon-free distribution includes all production classes and omits the temporary artwork. Keep preview files and personal paths out of the release. Review the Git diff, including untracked sources, before an approved commit, push and tag.
 
-~~~powershell
-./build-release.ps1 -Tests -Python $py -Forge1211Install ../forge-runtime
-./check-gameplay.ps1 -Game 26.3,1.21.11,1.21.1,1.20.1 -Loader fabric,forge,neoforge -Mode survival,creative -Forge1211Install ../forge-runtime
+```powershell
+./build-release.ps1 -Tests -Python $py
+./check-gameplay.ps1 -Game 26.3,1.21.11,1.21.1,1.20.1 -Loader fabric,forge,neoforge -Mode survival,creative
 ./build-release.ps1 -PackageOnly -NoIcon -Python $py
 & $py ./publishing/prepare_uploads.py --output ./outputs/ready-1.3.0
-~~~
+```
 
 ## Project fields
 
