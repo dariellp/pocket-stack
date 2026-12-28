@@ -9,13 +9,17 @@
 - **Respect input latency.** Avoid changing settings on no-op moves. Serialize snapshots on the client and perform ordered file writes off-thread. Drain pending writes on close. This reduces a plausible stall source but does not establish the cause of the reported freezes.
 - **Separate settings and exclusions.** Read recognizable 1.2.0 settings only when the new file is absent. Leave the old shared filename untouched. Scope exclusions to profile, dimension and block position, including both chest halves. This avoids modifying the world or requiring a server plugin, at the cost of keeping exclusions after block replacement.
 - **Version naming.** Follow the [approved version convention](RELEASING.md#version-naming). Number test builds within their release target so a tester can distinguish a new beta from a patch to a published release.
-- **Preserve the release.** Use a separate development worktree and beta filenames. Keep the current icon for local review. The earlier Modrinth submission used a real screenshot and the default project icon with AI disclosure. Keep [Modrinth's AI rules](https://support.modrinth.com/en/articles/16551575-disclosure-and-usage-of-ai) in mind before uploading any future art or build. An icon-free package option exists and has not been verified in this handoff.
-
 - **Keep saved button positions independent of the recipe book.** Place the button on the free side or below during a conflict. Hide it when the narrow book replaces inventory. Use the same layout for clicks and painting. Keep the F8 screen as the single settings implementation, with an optional Fabric Mod Menu entry point that remembers its parent.
 - **Use vanilla reach.** A center-directed ray can land beyond reach when part of the actual outline is reachable. Retry visible points without extending range. A distant sample cannot prove a match because the client does not know the contents of unopened storage. Avoid directing the player to move closer after inspecting nearby inventories.
 
 - **Use local feedback only.** Draw a three-second outline with vanilla dust instead of adding world entities or changing chest data. Only the last toggle animates. The effect shrinks and thins to keep the particle cost bounded. A small chest with a red minus sits beside the first-person crosshair only while aiming at excluded storage. This keeps transfer messages separate. A server can open a menu without a reliable block position, so avoid guessing from a chest title. Exclusion logic continues with both cues disabled. The chime uses a vanilla amethyst sound through the UI sound path so preview works before joining a world.
-- **Separate test builds from release files.** The upload worksheet defaults to rejecting beta versions. A preview requires an explicit flag. Omit the temporary icon from the distribution rehearsal for both platforms and keep the previous projects intact. See [publishing worksheet](../publishing/1.3.0/README.md).
+- **Separate test builds from release files.** The upload worksheet defaults to rejecting beta versions. A preview requires an explicit flag. See [publishing worksheet](../publishing/1.3.0/README.md).
+
+## Superseded behavior
+
+- The 1.2.0 split behavior protected both portions. The owner wanted loose items immediately usable. Since 1.3.0 retain one mark and allow unmarked stacks to gather independently.
+- The legacy settings filename could belong to a different mod. Keep the guarded import and use the namespaced destination. The UI now says Aim icon while the persisted key remains `aimLabel`.
+- An action-bar reminder for excluded storage competed with transfer notifications. The smaller aim icon replaced it. The earlier beta size was reduced to 11 × 8 GUI pixels for release.
 
 ## Release 1.3.0
 

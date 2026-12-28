@@ -1,15 +1,18 @@
 # NeoForge 47.1.106 compatibility test
 
-Use the same release file as Forge 1.20.1. This early NeoForge client still uses the loader identifier forge. Build the sibling forge120 with -Test first. Populate v120/cache/assets using the sibling Fabric dependencies.ps1 with -Assets. From this directory run the following commands in PowerShell 7.
+Early NeoForge still uses the Forge loader ID and the Forge 1.20.1 release file. There is no twelfth production JAR. Prepare the [Fabric](../v120/README.md) cache and its assets with `dependencies.ps1 -Assets`, then the [Forge](../forge120/README.md) prerequisites.
 
-~~~powershell
-./prepare.ps1
-New-Item -ItemType Directory -Force build
-Copy-Item ../forge120/build/*.jar build
-./align.ps1
-./verify.ps1 -Test
-./smoke.ps1 -Mode survival
-./smoke.ps1 -Mode creative
-~~~
+The preparation script writes beside itself. Use a fresh ignored runtime directory rather than generating libraries in this source directory. From the repository root in PowerShell 7, for a first setup only, run the following.
 
-The alignment script copies release bytecode into the two test archives because remapping may produce different local parameter names. Only run it in this directory on the copies. Keep all generated JARs and test worlds out of Git.
+```powershell
+$neo = './work/neo120'
+if (Test-Path $neo) { throw 'Inspect the existing runtime before preparing a new one' }
+New-Item -ItemType Directory -Path $neo
+Copy-Item ./versions/1.20.1/neo120/prepare.ps1 -Destination $neo
+$shared = (Resolve-Path ./versions/1.20.1/v120/cache).Path
+& "$neo/prepare.ps1" -Shared $shared
+```
+
+The [full build](../../../docs/BUILDING.md#full-build) with `-Tests` runs `align.ps1` from the Forge port to align the remapped test archives with production bytecode, then copies all three files to `work/neo120/build`. The alignment script uses the current directory. Never run it against published files.
+
+After that build use `./check-gameplay.ps1 -Game 1.20.1 -Loader neoforge -Mode survival,creative` from the repository root. The tracked smoke runner supports an explicit `-Runtime` for a prepared directory. Keep generated archives and test worlds private.

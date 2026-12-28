@@ -1,4 +1,4 @@
-# Pocket Stack 1.2.0 for Minecraft Java Edition 1.21.11
+# Pocket Stack for Minecraft Java Edition 1.21.11
 
 The Forge and NeoForge clients share the Java sources under src. Each loader has its own key registration code and mod metadata. The release JARs require the matching loader and Java 21. They do not require Fabric.
 
@@ -14,7 +14,7 @@ Run these commands from this directory. Use `-Jdk` for a custom JDK directory an
 ./build.ps1 -Loader neoforge -Tests
 ```
 
-The client builds target Forge 61.2.6 and NeoForge 21.11.48. The release files are `work/newloaders/build/pocket-stack-1.2.0-forge-1.21.11.jar` and `work/newloaders/build/pocket-stack-1.2.0-neoforge-1.21.11.jar`. Install only the one matching the Minecraft instance.
+The client builds target Forge 61.2.6 and NeoForge 21.11.48. The release files are `work/newloaders/build/pocket-stack-<version>-forge-1.21.11.jar` and `work/newloaders/build/pocket-stack-<version>-neoforge-1.21.11.jar`. Install only the one matching the Minecraft instance.
 
 ## Disposable tests
 

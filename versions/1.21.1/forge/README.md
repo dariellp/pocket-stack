@@ -1,4 +1,4 @@
-# Pocket Stack 1.2.0 for Minecraft Forge
+# Pocket Stack for Minecraft Forge
 
 This client mod targets Minecraft Java 1.21.1 and Forge 52.1.0. Use only the JAR for the profile's loader. The release contains the mod's own code, language and metadata. It needs no other quick-stack mod.
 
@@ -13,8 +13,14 @@ Run in PowerShell 7 from this source directory. Replace the example paths with t
 .\smoke.ps1 -Install 'D:/TestMinecraft' -Assets 'D:/TestMinecraft/assets'
 ```
 
-The release is build/pocket-stack-1.2.0-forge-1.21.1.jar. Omit -Test if building only the release. The test variant contains the same compiled production classes alongside an opt-in test driver, declared separately in the JAR manifest. Never install test-only.jar in a personal profile.
+The release is `build/pocket-stack-<version>-forge-1.21.1.jar`. Omit -Test if building only the release. The test variant contains the same compiled production classes alongside an opt-in test driver, declared separately in the JAR manifest. Keep both test variants out of personal profiles.
 
-## What the test does
+## Disposable local tests
 
-The script creates a new directory under runs and starts the desktop game. It uses a new survival world, simulates Alt at the Minecraft input polling boundary, sends inventory clicks and key actions, and checks item counts on the local server. The client exits once the tests finish. Look for PASS ALL in the run's console.log. This tests the short-range path with the integrated server. A dedicated server and physical keyboard handling are separate compatibility checks.
+Build with `-Test` for both `test-only.jar` (Survival) and `test-creative.jar` (Creative). Each test archive includes production classes and a driver in one module. Run that variant alone. Use the [root runner](../../../docs/TESTING.md) from the repository root with the matching installation.
+
+```powershell
+./check-gameplay.ps1 -Game 1.21.1 -Loader forge -Mode survival,creative
+```
+
+The drivers change world contents and options, simulate game input including Alt, check integrated server state and exit. Confirm PASS ALL and review screenshots. Physical shortcuts, other mods and dedicated servers require separate checks. Never distribute test archives or put them in play profiles.

@@ -61,8 +61,10 @@ These are test configurations. Check the [test log](docs/TESTING.md) before inst
 
 ## Project
 
-- [How it was made](docs/DEVELOPMENT.md) covers the original goal, architecture, ports and fixes.
-- [Build and test](docs/TESTING.md) lists supported toolchains and test boundaries.
+- [Project overview](docs/PROJECT_CONTEXT.md) covers goals, ports and [current status](docs/DEVELOPMENT_STATUS.md).
+- [Player guide](docs/FEATURES.md) covers controls, favorites, storage and exceptions.
+- [Architecture](docs/ARCHITECTURE.md) explains the implementation. [Development history](docs/DEVELOPMENT.md) covers early fixes.
+- [Build](docs/BUILDING.md) and [testing](docs/TESTING.md) cover requirements, commands and known gaps.
 - [Release process](docs/RELEASING.md) covers GitHub, CurseForge and Modrinth.
 - [Report a problem](https://github.com/dariellp/pocket-stack/issues) with your game version, loader, mode, hotbar setting, expected result and steps. Remove identifying details from screenshots and logs.
 
