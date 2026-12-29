@@ -1,4 +1,4 @@
-<img src="publishing/pocket-stack.png" width="100" alt="Pocket Stack icon">
+<img src="docs/pocket-stack-logo.png" width="96" alt="Pocket Stack logo">
 
 # Pocket Stack
 

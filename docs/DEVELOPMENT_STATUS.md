@@ -33,7 +33,7 @@ The pre-consolidation documentation review checked 24 saved local and three shar
 
 ## Branding
 
-The repository retains its existing temporary development icon. New logo studies and editable assets stay private. Keep distribution packages icon-free pending a separate artwork decision. See the [artist brief](ICON_BRIEF.md).
+The GitHub README uses the [storefront logo](pocket-stack-logo.png) shown on CurseForge and Modrinth. The temporary development icon in `publishing/pocket-stack.png` remains a separate build input. Keep editable assets private and distribution packages icon-free pending a separate artwork decision. See the [artist brief](ICON_BRIEF.md).
 
 ## Comparison already performed
 
