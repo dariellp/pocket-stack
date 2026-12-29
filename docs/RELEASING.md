@@ -20,6 +20,8 @@ Check that loader manifests, build and test scripts, filenames, and release note
 
 See the [1.3.0 worksheet](../publishing/1.3.0/README.md) for historical project fields. Keep the unlisted project visibility and disclosure in place.
 
+When updating feedback links, follow the [listing copy and checks](../publishing/feedback.md). Keep prior release descriptions intact.
+
 ## Prepare a candidate
 
 1. Start in a separate worktree or copy with reviewed local changes. Protect prior tags, original packages, checksums and listing records. Never replace an already published binary with different bytes under the same version. Inventory existing local outputs before any build.

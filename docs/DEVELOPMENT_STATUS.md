@@ -6,6 +6,10 @@
 - The release record covers 11 JARs for 12 game and loader combinations. GitHub release asset hashes matched the [distribution manifest](../publishing/1.3.0/SHA256SUMS.txt) at publication. The submission record lists 11 files on each mod site. It does not confirm later moderation or download status. Keep Modrinth unlisted. The upload CSV is a generated worksheet, excluded from Git. See [release materials](../publishing/1.3.0/README.md).
 - **Development** starts in the primary checkout on `main` or the active update branch. Read `git status -sb` for current state. No next gameplay version has been chosen. Documentation work after `cd84972` does not change the shipped JARs.
 
+## Player feedback preparation
+
+The README and GitHub issue templates invite bug reports and suggestions. CurseForge comments are enabled. The published seven-question survey loaded signed out without owner details. Email collection and public response summaries are off. Keep editor links and responses out of Git. See [listing copy and checks](../publishing/feedback.md).
+
 ## Checkout transition
 
 The historical `development/1.3.0` worktree is retained for recovery. Its older documentation and private artwork are separate from this checkout. Keep it intact until at least one development and testing cycle succeeds from the primary folder and any remaining local dependencies have been accounted for. Do not switch to it for routine work.

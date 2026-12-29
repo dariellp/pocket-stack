@@ -44,6 +44,14 @@ On servers, **Sent** is an estimate. Sneak to stop further moves. Items already 
 
 [See which barrels received items](docs/1.3.0/storage.png) · [View stacking settings](docs/1.3.0/stacking.png)
 
+## Help shape the next update
+
+After your next mining trip, press **K** near your storage. Did everything land where you expected? [Tell us what worked or what surprised you](https://github.com/dariellp/pocket-stack/issues/new?template=player_feedback.md). A sentence or two is enough.
+
+[Report a bug](https://github.com/dariellp/pocket-stack/issues/new?template=bug_report.md) if something went wrong. GitHub posts are public. Remove player names, server addresses and personal details from screenshots and logs.
+
+Prefer to answer privately? [Take the short Pocket Stack survey](https://docs.google.com/forms/d/e/1FAIpQLScnuOpSsASv8GC8MQ758vq5x7uqMi3hP68xTsQYtoY8xE6Asg/viewform). All questions are optional and the survey doesn't collect email addresses.
+
 ## Compatibility
 
 | Minecraft Java | Fabric | Forge | NeoForge |
@@ -66,6 +74,6 @@ These are test configurations. Check the [test log](docs/TESTING.md) before inst
 - [Architecture](docs/ARCHITECTURE.md) explains the implementation. [Development history](docs/DEVELOPMENT.md) covers early fixes.
 - [Build](docs/BUILDING.md) and [testing](docs/TESTING.md) cover requirements, commands and known gaps.
 - [Release process](docs/RELEASING.md) covers GitHub, CurseForge and Modrinth.
-- [Report a problem](https://github.com/dariellp/pocket-stack/issues) with your game version, loader, mode, hotbar setting, expected result and steps. Remove identifying details from screenshots and logs.
+- [Browse existing reports and suggestions](https://github.com/dariellp/pocket-stack/issues).
 
 [All rights reserved](LICENSE.md). Independent Minecraft community mod.
