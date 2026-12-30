@@ -4,7 +4,7 @@
 
 - **1.3.0** remains the release for Minecraft 26.3 and older supported versions. Tag `v1.3.0` points to `9cca800`. The subsequent listing and screenshot update is `cd84972`. Preserve `v1.2.0` (`57c8b18`) and both generations of checksums.
 - The release record covers 11 JARs for 12 game and loader combinations. GitHub release asset hashes matched the [distribution manifest](../publishing/1.3.0/SHA256SUMS.txt) at publication. The submission record lists 11 files on each mod site. It does not confirm later moderation or download status. Keep Modrinth unlisted. The upload CSV is a generated worksheet, excluded from Git. See [release materials](../publishing/1.3.0/README.md).
-- **Development** is on `development/1.3.1` in the primary checkout. The [Deep Freeze port](../versions/26.4/port/README.md) targets Java 26.4.1 and 26.4. Version 1.3.1 adds compatibility only. See the [checksums](../publishing/1.3.1/SHA256SUMS.txt). Its six local packages are separate from the published 1.3.0 files.
+- **1.3.1** adds [Deep Freeze compatibility](../versions/26.4/port/README.md) for Java 26.4 and 26.4.1. GitHub release `v1.3.1` points to `16c762e`. All six GitHub and CurseForge CDN downloads matched the manifest. CurseForge files and the unlisted Modrinth project were under review at submission. See the [release record](../publishing/1.3.1/README.md).
 
 ## Player feedback preparation
 
