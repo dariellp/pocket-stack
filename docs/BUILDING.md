@@ -23,12 +23,17 @@ Open only the applicable README. Port-local commands assume the working director
 
 | Game | Build setup and fixture switches |
 | --- | --- |
+| 26.4 and 26.4.1 | [Shared port](../versions/26.4/port/README.md) uses Java 25 and one set of sources. Prepare both exact client versions, Fabric profiles and patched clients separately. |
 | 26.3 | [Shared port](../versions/26.3/port/README.md) uses Java 25 and named game classes. For [Forge/NeoForge](../versions/26.3/port/loaders/README.md) prepare patched clients first. Forge targets Java 21 bytecode. Use `-Loader` and `-Tests`. |
 | 1.21.11 | JDK 21. [Fabric](../versions/1.21.11/v12111/README.md) uses `-Test` and remapping. [Forge/NeoForge](../versions/1.21.11/fml/README.md) use `prepare.ps1 -Assets`, `-Loader` and `-Tests` with `work/newloaders`. |
 | 1.21.1 | JDK 21. Separate [Fabric](../versions/1.21.1/fabric/README.md), [Forge](../versions/1.21.1/forge/README.md) and [NeoForge](../versions/1.21.1/neoforge/README.md) caches and `-Test` builds. Fabric compilation also needs local named NeoForge libraries. Forge needs complete manifests and a patched client. |
 | 1.20.1 | JDK 21 targeting 17. [Fabric](../versions/1.20.1/v120/README.md) supplies shared assets. [Forge](../versions/1.20.1/forge120/README.md) produces the shared binary. Both use `-Test`. Prepare the separate [NeoForge fixture](../versions/1.20.1/neo120/README.md) for 47.1.106. |
 
-## Full build
+## Deep Freeze compatibility builds
+
+Use the [port instructions](../versions/26.4/port/README.md) to prepare dependencies. From the root, run `./build-release.ps1 -DeepFreeze -Tests -NoIcon -Python $py -Install264 $install` with a Python 3.11+ executable and an absolute installation path. To validate and stage existing builds, replace `-Tests` with `-PackageOnly`. The separate `outputs/deep-freeze/no-icon` tree contains six JARs and SHA256SUMS.txt. The upload worksheet for 1.3.0 does not cover this release.
+
+## Full 1.3.0 build
 
 In an isolated checkout with the above prerequisites, use Python 3.11+ with `tomllib`. If `python` is a Windows alias, set `$py` to a working executable path. `-Forge1211Install` is the **1.21.1** Forge install override. The examples assume the default installation. If it is incomplete, pass `-Forge1211Install` with the absolute path of the prepared installation to both the build and gameplay runners. A sibling runtime from a previous checkout may be elsewhere.
 

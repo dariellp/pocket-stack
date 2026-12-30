@@ -4,6 +4,8 @@
 # -NoIcon writes an independent icon-free distribution in outputs/no-icon.
 [CmdletBinding()]
 param(
+    [switch]$DeepFreeze,
+    [string]$Install264="$env:USERPROFILE/curseforge/minecraft/Install",
     [switch]$Tests,
     [switch]$PackageOnly,
     [switch]$NoIcon,
@@ -15,7 +17,13 @@ if($Tests -and $PackageOnly) { throw 'Choose either -Tests or -PackageOnly.' }
 & $Python -c 'import tomllib'
 if ($LASTEXITCODE) {throw 'Set -Python to a Python 3.11 or newer executable.'}
 $versions="$PSScriptRoot/versions"
-if(!$PackageOnly){
+if($DeepFreeze -and !$PackageOnly){
+    foreach($game in '26.4','26.4.1'){
+        foreach($loader in 'fabric','forge','neoforge'){
+            & "$versions/26.4/port/build.ps1" -Game $game -Loader $loader -Install $Install264 -Tests:$Tests
+        }
+    }
+}elseif(!$PackageOnly){
     foreach($loader in 'fabric','forge','neoforge') {
         & "$versions/26.3/port/build.ps1" -Loader $loader -Tests:$Tests
         $args1211=@{}
@@ -45,6 +53,7 @@ if(!$PackageOnly){
     }
 }
 $options=@()
+if ($DeepFreeze) { $options+='--deep-freeze' }
 if ($NoIcon) { $options+='--no-icon' }
 & $Python "$PSScriptRoot/publishing/check_release.py" @options
 if ($LASTEXITCODE) {throw 'Package checks failed. Do not distribute these builds.'}

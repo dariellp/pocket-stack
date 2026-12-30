@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[3,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/dariellp/pocket-stack/issues"
+
+[[mods]]
+modId="pocketstack"
+version="1.3.1"
+displayName="Pocket Stack"
+authors="dariellp"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/pocket-stack"
+modUrl="https://modrinth.com/mod/pocket-stack"
+logoFile="pocket-stack.png"
+logoBlur=false
+description="Press K or click Stack to put matching items into nearby chests and barrels.\n\nAlt + left-click a stack to protect it from quick stacking and accidental drops. Press F8 to adjust range, hotbar use and the Stack button.\n\nWorks in Survival and Creative. On servers, storage must be within normal reach."
+
+[[mixins]]
+config="pocketstack.mixins.json"
+
+[[dependencies.pocketstack]]
+modId="neoforge"
+type="required"
+versionRange="[@NEO@-beta,26.5)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.pocketstack]]
+modId="minecraft"
+type="required"
+versionRange="[@GAME@]"
+ordering="NONE"
+side="CLIENT"
+

@@ -22,6 +22,17 @@ MANIFEST = {
     "neoforge": "META-INF/neoforge.mods.toml"
 }
 CONFIG = "pocketstack.mixins.json"
+DEEP_FREEZE = ("26.4", "26.4.1")
+
+
+def source_dir(game, port):
+    return PORTS / ("26.4" if game in DEEP_FREEZE else game) / port
+
+
+def release_tag(game):
+    if game in DEEP_FREEZE:
+        return json.loads((source_dir(game, "port") / "resources/fabric.mod.json").read_bytes())["version"]
+    return TAG
 
 
 def targets():
@@ -34,13 +45,13 @@ def targets():
 
 
 def source_jar(game, loader, port):
-    src = PORTS / game / port
+    src = source_dir(game, port)
     dest = src / "build"
     if port == "port":
         dest = src
     if port == "fml":
         dest = ROOT / "work/newloaders/build"
-    jar = dest / f"pocket-stack-{TAG}-{loader}-{game}.jar"
+    jar = dest / f"pocket-stack-{release_tag(game)}-{loader}-{game}.jar"
     built = jar.stat().st_mtime_ns
     inputs = [src / "src", src / "resources", src / loader]
     if loader == "fabric":
@@ -68,7 +79,7 @@ def check(path, game, loader, icon=True):
         require(("pocket/PocketMenu.class" in classes) == (loader == "fabric"), "Mod Menu adapter")
         required = {"Pocket", "Prefs", "Deposit", "Remote", "Actions", "Exclusions", "OptionsPage"}
         require(all(f"pocket/{name}.class" in classes for name in required), "missing gameplay classes")
-        java = 17 if game == "1.20.1" else 25 if game == "26.3" and loader != "forge" else 21
+        java = 17 if game == "1.20.1" else 25 if game.startswith("26.") and loader != "forge" else 21
         for name in classes:
             head = jar.read(name)[:8]
             require(name.startswith("pocket/") and head[:4] == b"\xca\xfe\xba\xbe" and
@@ -82,6 +93,8 @@ def check(path, game, loader, icon=True):
         lang = json.loads(jar.read("assets/pocketstack/lang/en_us.json"))
         require(lang["key.pocketstack.stack"] and lang["key.pocketstack.options"], "key labels")
         raw = jar.read(MANIFEST[loader])
+        if game in DEEP_FREEZE:
+            require(not re.search(rb"@[A-Z]+@", raw), "unresolved metadata token")
         if loader == "fabric":
             meta = json.loads(raw)
             require(meta["id"] == "pocketstack" and meta["name"] == "Pocket Stack" and
@@ -106,6 +119,16 @@ def check(path, game, loader, icon=True):
             deps = {d["modId"]: d for d in doc["dependencies"]["pocketstack"]}
             require(loader in deps and deps["minecraft"]["versionRange"] == f"[{game}]" and
                     all(d["side"] == "CLIENT" for d in deps.values()), "FML compatibility")
+            if game in DEEP_FREEZE:
+                if loader == "forge":
+                    expected_range = "[67,68)" if game == "26.4" else "[68,69)"
+                    require(doc["loaderVersion"] == expected_range, "Forge loader major")
+                    pack = json.loads(jar.read("pack.mcmeta"))["pack"]
+                    require(pack["min_format"] == pack["max_format"] == [104, 0], "resource pack format")
+                else:
+                    series = "26.4.0" if game == "26.4" else "26.4.1"
+                    expected_range = f"[{series}-beta,26.5)"
+                require(deps[loader]["versionRange"] == expected_range, "loader dependency")
             require(meta["authors"] == "dariellp" and meta["displayURL"] == HOME and
                     meta["modUrl"] == MODRINTH and doc["issueTrackerURL"] == REPO + "/issues", "FML links")
             if loader == "forge":
@@ -114,7 +137,7 @@ def check(path, game, loader, icon=True):
                 require(doc["mixins"] == [{"config": CONFIG}], "NeoForge mixins")
             license_name = doc["license"]
             art = meta.get("logoFile")
-        require(license_name == "All Rights Reserved" and meta["version"] == TAG, "license or version")
+        require(license_name == "All Rights Reserved" and meta["version"] == release_tag(game), "license or version")
         require(all(s in meta["description"] for s in ("Press K", "Alt", "F8", "normal reach")), "instructions")
         require(art == (ICON if icon else None) and (ICON in names) == icon, "icon declaration")
         if icon:
@@ -143,14 +166,21 @@ def strip_icon(src, dest, loader):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-icon", action="store_true")
+    parser.add_argument("--deep-freeze", action="store_true", help="Stage only the six 26.4 and 26.4.1 builds")
     args = parser.parse_args()
     out = ROOT / "outputs"
+    builds = list(targets())
+    expected = 11
+    if args.deep_freeze:
+        builds = [(game, loader, "port") for game in DEEP_FREEZE for loader in MANIFEST]
+        expected = 6
+        out /= "deep-freeze"
     if args.no_icon:
         out /= "no-icon"
     out.mkdir(exist_ok=True, parents=True)
     sums = []
     with tempfile.TemporaryDirectory(dir=out) as tmp:
-        for game, loader, port in targets():
+        for game, loader, port in builds:
             src = source_jar(game, loader, port)
             dest = Path(tmp) / game / src.name
             dest.parent.mkdir(exist_ok=True)
@@ -162,7 +192,7 @@ def main():
             check(dest, game, loader, icon=not args.no_icon)
             sums.append(f"{hashlib.sha256(dest.read_bytes()).hexdigest()}  {dest.name}\n")
             print(f"PASS {dest.name}")
-        if len(sums) != 11:
+        if len(sums) != expected:
             raise ValueError("Wrong release count")
         for path in Path(tmp).glob("*/*.jar"):
             (out / path.parent.name).mkdir(exist_ok=True)
@@ -170,7 +200,7 @@ def main():
         report = Path(tmp) / "SHA256SUMS.txt"
         report.write_text("".join(sorted(sums)), encoding="ascii", newline="\n")
         report.replace(out / report.name)
-    print(f"11 verified JARs for 12 game and loader combinations in {out}")
+    print(f"{expected} verified JARs for {6 if args.deep_freeze else 12} game and loader combinations in {out}")
 
 
 if __name__ == "__main__":

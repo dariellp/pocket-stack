@@ -1,5 +1,7 @@
 # Decisions and trade-offs
 
+- **Share 26.4 and 26.4.1 sources, build separately.** Both use the same inventory widgets and resource format. Their protocols, server hashes and Forge major versions differ. Keep exact game dependencies in all six JARs. Isolate staging from the 1.3.0 release to protect existing checksums and avoid rebuilding unrelated ports.
+
 - **Client-only compatibility.** Keep dedicated-server interaction within vanilla reach, line of sight and server permissions. Use server-side inventory access only in the integrated world. On remote servers report items sent, since the server can still correct them. Cancel automation when the user takes over.
 - **Favorite the stack.** A full move should carry protection. The portion separated by right-click should be usable immediately. Store markers locally to preserve vanilla item matching. This cannot uniquely identify identical items after outside rearrangement. Keep the offhand outside the deposit scan.
 - **Protect deliberate actions.** Retain the drop guard and protect Creative trash. In the player inventory, Shift-click moves the whole favorite between backpack and hotbar using a normal number-key swap with the first empty slot. This avoids merging, auto-equipping or splitting protection. Leave it in place when the destination is full, another menu is open or the source is the offhand. Ordinary clicks and player-slot drags should work without unmarking.

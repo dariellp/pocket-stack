@@ -1,0 +1,30 @@
+package pocket.mixin;
+
+import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pocket.Pocket;
+
+@Mixin(value = Hud.class, remap = false)
+abstract class Hotbar {
+    @Inject(method = "extractCrosshair", at = @At("TAIL"))
+    private void pocketstack$aim(GuiGraphicsExtractor g, CallbackInfo ci) {
+        pocket.Actions.drawAimIcon(g);
+    }
+
+    @Inject(method = "extractSlot", at = @At("TAIL"))
+    private void pocketstack$badge(GuiGraphicsExtractor g, int x, int y, Player player,
+                                    ItemStack stack, int seed, CallbackInfo ci) {
+        if (stack.isEmpty() || player != net.minecraft.client.Minecraft.getInstance().player) return;
+        int i = player.getOffhandItem() == stack ? Pocket.OFFHAND : seed - 1;
+        if ((i < 0 || i > 8 && i != Pocket.OFFHAND) || player.getInventory().getItem(i) != stack || !Pocket.favorite(i)) return;
+        g.fill(x-1,y-1,x+5,y+5,0xaa382507);
+        g.fill(x,y,x+4,y+3,0xffffc83e);
+        g.fill(x,y+3,x+1,y+4,0xffffc83e);
+        g.fill(x+3,y+3,x+4,y+4,0xffffc83e);
+    }
+}

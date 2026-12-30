@@ -14,6 +14,7 @@ Fabric 26.3 is the owner's usual first playtest target. Keep Survival, Creative,
 
 | Java Edition | Source under versions/ | Environment used |
 | --- | --- | --- |
+| 26.4 and 26.4.1 | 26.4/port shares gameplay across both patches and all three loaders | Java 25 runtime. Forge classes target 21 |
 | 26.3 | 26.3/port shares gameplay across Fabric, Forge, NeoForge | Java 25 runtime. Forge classes target 21 |
 | 1.21.11 | 1.21.11/v12111 for Fabric, 1.21.11/fml for Forge and NeoForge | JDK 21 |
 | 1.21.1 | 1.21.1/fabric, forge and neoforge each have their own port | JDK 21 |
@@ -21,7 +22,7 @@ Fabric 26.3 is the owner's usual first playtest target. Keep Survival, Creative,
 
 Use the [version naming guide](RELEASING.md#version-naming) for all new test builds and public releases.
 
-The eight source sets produce 11 JARs for 12 combinations. Keep behavior aligned across copies. Minecraft mappings, rendering, key input and mixin descriptors differ. Each port has `src/pocket`, loader resources and a PowerShell build. Check extra loader subdirectories for metadata. The `test`, `creative`, `creative-test` and `versions/multiplayer` trees contain disposable drivers. `publishing/` holds branding, validation and historical release material. Private caches, test worlds and packaged files live under ignored work, runs, build and outputs directories. Never commit those directories.
+The 1.3.0 release uses eight source sets for 11 JARs and 12 combinations. The separate Deep Freeze adds one source set and six JARs. Keep behavior aligned across copies. Minecraft mappings, rendering, key input and mixin descriptors differ. Each port has `src/pocket`, loader resources and a PowerShell build. Check extra loader subdirectories for metadata. The `test`, `creative`, `creative-test` and `versions/multiplayer` trees contain disposable drivers. `publishing/` holds branding, validation and historical release material. Private caches, test worlds and packaged files live under ignored work, runs, build and outputs directories. Never commit those directories.
 
 Shared tools include [Fabric Mod Menu integration](../versions/modmenu/), [build orchestration](../build-release.ps1), [gameplay runner](../check-gameplay.ps1) and [packaging](../publishing/). The top-level historical publishing texts cover 1.2.0. Later releases have versioned subdirectories.
 

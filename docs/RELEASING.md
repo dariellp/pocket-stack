@@ -14,6 +14,8 @@ Use `MAJOR.MINOR.PATCH` across the project. Choose the next version from the las
 
 Fixes during testing stay on the same target. For example, a change after `1.3.0-beta.2` that needs another test build becomes `1.3.0-beta.3`. Reserve `1.3.1` for fixes after `1.3.0` ships. Routine local builds do not need a new beta number.
 
+Use a single project version sequence. Only ship affected ports. Minecraft versions that skip a compatibility update can join the next applicable patch or feature release directly. For example, a 26.3 build can advance from 1.3.0 to 1.3.2 or 1.4.0 without an intervening 1.3.1 file.
+
 Use the same mod version across equivalent ports. Keep the loader and Minecraft version in the file name, separate from the mod version. For example, `pocket-stack-1.3.0-beta.2-fabric-26.3.jar` becomes `pocket-stack-1.3.0-fabric-26.3.jar` for the stable build. Keep branch names and internal build IDs out of public versions.
 
 Check that loader manifests, build and test scripts, filenames, and release notes agree. For a stable release, use a Git tag such as `v1.3.0` and a listing title such as `Pocket Stack 1.3.0 | 26.3 | Fabric`. Preserve previously distributed artifacts and their checksums. Version selection does not authorize a commit, push, tag or publication.

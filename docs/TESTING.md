@@ -9,6 +9,8 @@ After a matching test build, choose the smallest applicable command from the roo
 ```powershell
 # Fabric 26.3 Survival
 ./check-gameplay.ps1
+# Deep Freeze after building test fixtures for each loader and game
+./check-gameplay.ps1 -Game 26.4.1,26.4 -Loader fabric,forge,neoforge -Mode survival,creative -Install264 $install
 # Target a pair of modes
 ./check-gameplay.ps1 -Game 26.3 -Loader fabric -Mode survival,creative
 # Three separate launches, A then B then A in one disposable directory
@@ -25,9 +27,12 @@ Only run on a trusted machine with authorization for a disposable server and acc
 
 ```powershell
 ./check-gameplay.ps1 -Game 26.3 -Loader fabric -Mode shared -DelayMs 300 -ServerJar ./work/guest26-server.jar -AcceptEula
+# Run one exact game version per invocation. The two protocols differ.
+./check-gameplay.ps1 -Game 26.4.1 -Loader fabric,forge,neoforge -Mode shared -Install264 $install -ServerJar ./work/server-26.4.1.jar -AcceptEula
+./check-gameplay.ps1 -Game 26.4 -Loader fabric,forge,neoforge -Mode shared -Install264 $install -ServerJar ./work/server-26.4.jar -AcceptEula
 ```
 
-- **Shared** on 26.3 runs two clients and a delayed inbound path (100–500 ms setting). Check actual overlap, final chest and player counts, drops and shutdown in `checks.log`. Include Forge and NeoForge before release. Delay alone cannot model packet loss.
+- **Shared** on 26.3, 26.4 and 26.4.1 runs two clients and a delayed inbound path (100–500 ms setting). Check actual overlap, final chest and player counts, drops and shutdown in `checks.log`. Include Forge and NeoForge before release. Delay alone cannot model packet loss.
 - **Single guest** on 26.3 uses [guest.ps1](../versions/26.3/port/guest.ps1) without `-Shared`. It checks a different set of checkpoints. The older example below describes that scenario.
 - **Legacy guests** use the [multiplayer harness](../versions/multiplayer/README.md) for 1.21.11 and 1.20.1. The separate 1.21.1 adaptation was found in private test files. It still needs review and validation before inclusion. See [recovery status](DEVELOPMENT_STATUS.md#open-risks-and-suggested-priorities). The root runner's local modes cannot stand in for it.
 
@@ -36,6 +41,33 @@ Only run on a trusted machine with authorization for a disposable server and acc
 Record version or commit, actual JAR or production-class comparison, game, loader, Java, mode, fixture, counts, failures and retries. State whether a check was executed, reviewed from existing evidence or unavailable. A combined test JAR can differ from the shipped JAR. Validate release packaging separately. Keep a short versioned summary here and move long investigations to historical notes.
 
 Useful future automation includes malformed and foreign configuration cases, item conservation under correction and cancellation, a reproducible 1.21.1 guest and visible-button versus click-target checks at narrow scales. These are proposals.
+
+## 1.3.1-beta.1 compatibility checks · 29 December 2026
+
+The primary Windows checkout used Java 25.0.5.1, Fabric Loader 0.20.1 and the [pinned Forge and NeoForge clients](../versions/26.4/port/loaders/README.md). The first 26.4.1 Creative runs on all loaders targeted incorrect slots. The first Fabric shared run also stopped at Creative collection. The 26.4 picker starts with armor and omits five crafting slots. Corrected the simulated clicks and Q key targets without changing the expected inventory results.
+
+The local drivers exercise stack matching, overflow, exclusions, favorites, transfers and drop protection. Fabric 26.4.1 screenshots showed aligned gold markers and Stack buttons in both modes. The dedicated fixture uses two allowlisted non-operators, a 300 ms inbound delay and a separate vanilla server on loopback. It checks chest totals of 73, 80 and 83 before both players deposit into a shared double chest. The shared target is 120 + 13 + 17 = 150 stone with five marked and four offhand per player and zero drops.
+
+All 12 local and six shared cases reached PASS ALL. Production class bytes in each successful client matched the corresponding icon-free JAR. Both clients completed each shared case, the server confirmed the counts and the listener closed. The table records the final seven characters of each private run directory under `versions/26.4/port/runs`.
+
+| Game | Loader | Survival | Creative | Shared | Overlap | Observed delay (ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 26.4.1 | Fabric 0.20.1 | a8e2e88 | b3ba7a8 | 4b919ff | 699 ms | 300 / 302 |
+| 26.4.1 | Forge 68.0.4 | cbbfc8b | 9c650dc | 438988e | 808 ms | 300 / 300 |
+| 26.4.1 | NeoForge 26.4.1.7-beta | 69480d8 | cc2565b | 447d905 | 628 ms | 300 / 301 |
+| 26.4 | Fabric 0.20.1 | f38605b | 4f5f6a2 | 490dafd | 738 ms | 301 / 300 |
+| 26.4 | Forge 67.0.8 | 4eb65f0 | cf0535a | 4c3d975 | 728 ms | 300 / 300 |
+| 26.4 | NeoForge 26.4.0.34-beta | 59d5af0 | 894009a | 4e54b3c | 724 ms | 301 / 300 |
+
+**Open observation on Forge 26.4.** Run `4e7ba0b` passed the three individual server count checks but the peer failed the offhand and inventory marking assertion before the shared transfer. The saved marks contained only backpack slot 10. The unchanged retry passed. The cause is unknown. Recheck first-time offhand marking after connecting before promoting this build.
+
+Package validation covered all six regular builds and their icon-free copies. A clean source copy rebuilt with the same dependencies produced identical archive entry contents. This does not verify a fresh machine. Outstanding manual checks include physical input, audible feedback, Mod Menu, third-party inventory mods and real servers.
+
+## 1.3.1 offhand investigation and release verification
+
+Added a test-only check for the first Alt-click and 20 unmark/remark cycles on each client, verifying the four offhand items and empty cursor after every click. Three new Forge 67.0.8 shared runs on 26.4 passed (QA folders 6a4d09b6, 5c47b150, 9181e522). All 246 toggles passed. All three servers verified 150 stone, protected items and zero drops, then closed their listeners. The isolated miss was not reproduced. No runtime workaround was added. If it recurs, the assertion now reports hover, active screen, slot contents and cursor state.
+
+The six icon-free 1.3.1 JARs matched the tested beta entry by entry after accounting for the version string in loader metadata. The final Fabric 26.4.1 distribution also passed a disposable Survival run. See [SHA-256 hashes](../publishing/1.3.1/SHA256SUMS.txt).
 
 ## 1.3.0 release checks · 26–27 December 2026
 

@@ -4,7 +4,7 @@
 
 Quick-stack matching loot into nearby storage with one key. Protect the stacks you want to keep. A client-side mod for Minecraft Java Edition in Survival and Creative.
 
-**1.3.0 · Favorites and Storage** — [CurseForge](https://www.curseforge.com/minecraft/mc-mods/pocket-stack) · [Modrinth](https://modrinth.com/mod/pocket-stack) · [What's new](publishing/1.3.0/changelog.md)
+**1.3.1 · Deep Freeze compatibility** — [CurseForge](https://www.curseforge.com/minecraft/mc-mods/pocket-stack) · [Modrinth](https://modrinth.com/mod/pocket-stack) · [What's new](publishing/1.3.1/changelog.md)
 
 ## Keep 32 cobblestone. Put the other 96 away.
 
@@ -56,12 +56,14 @@ Prefer to answer privately? [Take the short Pocket Stack survey](https://docs.go
 
 | Minecraft Java | Fabric | Forge | NeoForge |
 | --- | --- | --- | --- |
+| 26.4.1 | 0.20.1 | 68.0.4 | 26.4.1.7-beta |
+| 26.4 | 0.20.1 | 67.0.8 | 26.4.0.34-beta |
 | 26.3 | 0.20.1 | 66.1.13 | 26.3.0.119 |
 | 1.21.11 | 0.19.5 | 61.2.6 | 21.11.48 |
 | 1.21.1 | 0.19.5 | 52.1.0 | 21.1.251 |
 | 1.20.1 | 0.19.5 | 47.4.32 | 47.1.106 (Forge file) |
 
-These are test configurations. Check the [test log](docs/TESTING.md) before installing. Match the complete version string. 1.21.1 and 1.21.11 use different JARs.
+Use Pocket Stack 1.3.1 for 26.4 or 26.4.1 and 1.3.0 for the older versions above. Check the [test log](docs/TESTING.md) before installing. Match the complete version string. Each game version needs its own JAR.
 
 **Updating from 1.2.0** — Keep only the matching client JAR active. Recognized settings are imported if the new config is absent. Check your favorites after updating. No server installation is required.
 
